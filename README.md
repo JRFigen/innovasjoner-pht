@@ -2,6 +2,8 @@
 
 Nettside med oversikt over innovasjoner og prosjekter. Siden bygges med Python fra én innholdsfil.
 
+Adresse: https://jrfigen.github.io/innovasjoner-pht/
+
 ## Filene
 
 - `innhold.json`: alt innholdet på siden. Det er bare denne filen som endres ved vanlige oppdateringer.
