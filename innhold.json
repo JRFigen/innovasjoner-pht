@@ -86,7 +86,9 @@
       "nytt": null,
       "kontakt": "Fagsjef innovasjon",
       "synlighet": "åpen",
-      "ikon": "ratt"
+      "ikon": "ratt",
+      "bilde": "bilder/ambulanse-blalys.jpg",
+      "bildetekst": "Ambulanse med blålys på vei"
     },
     {
       "kode": "VID",
@@ -187,7 +189,9 @@
       "nytt": null,
       "kontakt": "Fagsjef innovasjon",
       "synlighet": "åpen",
-      "ikon": "ambulanse"
+      "ikon": "ambulanse",
+      "bilde": "bilder/ambulanser-i-kolonne.jpg",
+      "bildetekst": "Flere ambulanser med blålys etter hverandre i en bygate om kvelden"
     }
   ],
   "ideer": 5,
@@ -197,5 +201,15 @@
     "DRON"
   ],
   "navn": "Jon Richard",
-  "rolle": "Fagsjef innovasjon, Prehospital klinikk, Vestre Viken HF"
+  "rolle": "Fagsjef innovasjon, Prehospital klinikk, Vestre Viken HF",
+  "fotoband": [
+    {
+      "bilde": "bilder/ambulanse-og-luftambulanse.jpg",
+      "tekst": "Ambulanse og luftambulansehelikopter i fjellet i kveldslys"
+    },
+    {
+      "bilde": "bilder/ambulanse-ved-stasjonen.jpg",
+      "tekst": "Ambulanse ved ambulansestasjonen en vinterdag"
+    }
+  ]
 }

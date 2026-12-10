@@ -107,6 +107,11 @@ def sjekk(data):
                     datetime.date.fromisoformat(d)
                 except ValueError:
                     feil.append(f"{k}: datoen «{d}» må skrives ÅÅÅÅ-MM-DD")
+    for fb in data.get("fotoband", []):
+        if not (ROT / fb.get("bilde", "")).is_file():
+            feil.append(f"fotoband: finner ikke bildet «{fb.get('bilde')}»")
+        if not fb.get("tekst"):
+            feil.append(f"fotoband: bildet «{fb.get('bilde')}» trenger en kort beskrivelse i «tekst»")
     for a in data.get("avsluttet", []):
         try:
             datetime.date.fromisoformat(a.get("dato", ""))
@@ -199,7 +204,22 @@ def forside(data, synlige):
   <a class="s2" href="ideer.html">{ikon("pare")}<h2>{e(data.get("ideer", 0))} ideer vurderes</h2><p>Se hvordan en idé blir tatt imot, og send inn din egen.</p><span class="gaa">Til ideene →</span></a>
   <a class="s3" href="stepup.html">{ikon("trapp")}<h2>Hva er Step Up?</h2><p>Metoden vi bruker for å utrede en idé før det besluttes noe.</p><span class="gaa">Les om Step Up →</span></a>
 </div></section>'''
-    return {"{{RUTE}}": "".join(rute), "{{FILTER}}": filter_html, "{{KORT}}": "".join(kort),
+    fb = data.get("fotoband", [])
+    fotoband = ""
+    if fb:
+        figurer = "".join(
+            f'<figure class="foto{" stor" if i == 0 else ""}"><img src="{e(x["bilde"])}" alt="{e(x["tekst"])}" loading="lazy">'
+            f'<figcaption>{e(x["tekst"])}</figcaption></figure>' for i, x in enumerate(fb))
+        fotoband = f'''<style>
+.fotoband{{display:grid;grid-template-columns:2fr 1fr;gap:16px;padding-top:clamp(28px,4vw,48px)}}
+.foto{{position:relative;margin:0;border-radius:16px;overflow:hidden;min-height:220px;background:var(--lys)}}
+.foto img{{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}}
+.foto figcaption{{position:absolute;left:0;right:0;bottom:0;padding:28px 16px 12px;font-size:14px;color:#fff;background:linear-gradient(transparent,rgba(0,0,0,.6))}}
+.foto.stor{{aspect-ratio:16/9}}
+@media (max-width:720px){{.fotoband{{grid-template-columns:1fr}}.foto{{aspect-ratio:3/2}}}}
+</style>
+<section style="padding-inline:max(5vw,16px)"><div class="inner fotoband">{figurer}</div></section>'''
+    return {"{{FOTOBAND}}": fotoband, "{{RUTE}}": "".join(rute), "{{FILTER}}": filter_html, "{{KORT}}": "".join(kort),
             "{{SNARVEIER}}": snarveier}
 
 
