@@ -200,14 +200,12 @@
   ],
   "navn": "Jon Richard",
   "rolle": "Fagsjef innovasjon, Prehospital klinikk, Vestre Viken HF",
-  "fotoband": [
-    {
-      "bilde": "bilder/ambulanse-og-luftambulanse.jpg",
-      "tekst": "Ambulanse og luftambulansehelikopter i fjellet i kveldslys"
-    },
-    {
-      "bilde": "bilder/ambulanser-i-kolonne.jpg",
-      "tekst": "Ambulanser med blålys etter hverandre i bygata"
-    }
-  ]
+  "toppbilde": {
+    "bilde": "bilder/ambulanse-og-luftambulanse.jpg",
+    "tekst": "Ambulanse og luftambulansehelikopter i fjellet i kveldslys"
+  },
+  "tallbilde": {
+    "bilde": "bilder/ambulanser-i-kolonne.jpg",
+    "tekst": "Ambulanser med blålys etter hverandre i bygata"
+  }
 }

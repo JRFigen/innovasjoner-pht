@@ -107,11 +107,12 @@ def sjekk(data):
                     datetime.date.fromisoformat(d)
                 except ValueError:
                     feil.append(f"{k}: datoen «{d}» må skrives ÅÅÅÅ-MM-DD")
-    for fb in data.get("fotoband", []):
-        if not (ROT / fb.get("bilde", "")).is_file():
-            feil.append(f"fotoband: finner ikke bildet «{fb.get('bilde')}»")
-        if not fb.get("tekst"):
-            feil.append(f"fotoband: bildet «{fb.get('bilde')}» trenger en kort beskrivelse i «tekst»")
+    for nokkel in ("toppbilde", "tallbilde"):
+        x = data.get(nokkel)
+        if x and not (ROT / x.get("bilde", "")).is_file():
+            feil.append(f"{nokkel}: finner ikke bildet «{x.get('bilde')}»")
+        if x and not x.get("tekst"):
+            feil.append(f"{nokkel}: bildet trenger en kort beskrivelse i «tekst»")
     for a in data.get("avsluttet", []):
         try:
             datetime.date.fromisoformat(a.get("dato", ""))
@@ -204,22 +205,29 @@ def forside(data, synlige):
   <a class="s2" href="ideer.html">{ikon("pare")}<h2>{e(data.get("ideer", 0))} ideer vurderes</h2><p>Se hvordan en idé blir tatt imot, og send inn din egen.</p><span class="gaa">Til ideene →</span></a>
   <a class="s3" href="stepup.html">{ikon("trapp")}<h2>Hva er Step Up?</h2><p>Metoden vi bruker for å utrede en idé før det besluttes noe.</p><span class="gaa">Les om Step Up →</span></a>
 </div></section>'''
-    fb = data.get("fotoband", [])
-    fotoband = ""
-    if fb:
-        figurer = "".join(
-            f'<figure class="foto{" stor" if i == 0 else ""}"><img src="{e(x["bilde"])}" alt="{e(x["tekst"])}" loading="lazy"></figure>'
-            for i, x in enumerate(fb))
-        fotoband = f'''<style>
-.fotoband{{display:grid;grid-template-columns:2fr 1fr;gap:16px;padding-top:clamp(28px,4vw,48px)}}
-.foto{{position:relative;margin:0;border-radius:16px;overflow:hidden;min-height:220px;background:var(--lys)}}
-.foto img{{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}}
-.foto figcaption{{position:absolute;left:0;right:0;bottom:0;padding:28px 16px 12px;font-size:14px;color:#fff;background:linear-gradient(transparent,rgba(0,0,0,.6))}}
-.foto.stor{{aspect-ratio:16/9}}
-@media (max-width:720px){{.fotoband{{grid-template-columns:1fr}}.foto{{aspect-ratio:3/2}}}}
+    toppbilde = ""
+    if data.get("toppbilde"):
+        toppbilde = (f'<style>.hero{{background:linear-gradient(90deg,rgba(6,36,102,.94) 0%,rgba(6,36,102,.78) 40%,rgba(6,36,102,.35) 100%),'
+                     f'linear-gradient(180deg,rgba(6,36,102,.2) 0%,rgba(6,36,102,0) 40%,rgba(6,36,102,.85) 100%),'
+                     f'url({e(data["toppbilde"]["bilde"])}) center 30%/cover}}</style>')
+    tallband = ""
+    if data.get("tallbilde"):
+        i_gang = sum(1 for p in synlige if p["steg"] == 2)
+        tall = [(i_gang, "prosjekter er i gang", "#prosjekter"),
+                (data.get("ideer", 0), "ideer vurderes nå", "ideer.html"),
+                (len(kommende(synlige)), "milepæler kommer snart", "nytt.html")]
+        celler = "".join(f'<a href="{l}"><b>{n}</b><span>{e(t)}</span></a>' for n, t, l in tall)
+        tallband = f'''<style>
+.tallband{{position:relative;color:#fff;background:linear-gradient(rgba(4,18,52,.74),rgba(4,18,52,.74)),url({e(data["tallbilde"]["bilde"])}) center 60%/cover;padding-block:clamp(40px,6vw,80px);padding-inline:max(5vw,16px)}}
+.tallband .inner{{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}}
+.tallband a{{text-decoration:none;display:flex;flex-direction:column;gap:6px;padding:18px 20px;border-left:4px solid var(--kor)}}
+.tallband a:hover b{{color:#F4D35E}}
+.tallband b{{font-family:Archivo,sans-serif;font-size:clamp(48px,6vw,72px);line-height:1}}
+.tallband span{{font-size:17px;color:#DCE6F7}}
+@media (max-width:700px){{.tallband .inner{{gap:8px}}.tallband a{{padding:8px 10px;border-left-width:3px}}.tallband b{{font-size:40px}}.tallband span{{font-size:14px}}}}
 </style>
-<section style="padding-inline:max(5vw,16px)"><div class="inner fotoband">{figurer}</div></section>'''
-    return {"{{FOTOBAND}}": fotoband, "{{RUTE}}": "".join(rute), "{{FILTER}}": filter_html, "{{KORT}}": "".join(kort),
+<section class="tallband" aria-label="Nøkkeltall"><div class="inner">{celler}</div></section>'''
+    return {"{{TOPPBILDE}}": toppbilde, "{{TALLBAND}}": tallband, "{{RUTE}}": "".join(rute), "{{FILTER}}": filter_html, "{{KORT}}": "".join(kort),
             "{{SNARVEIER}}": snarveier}
 
 
