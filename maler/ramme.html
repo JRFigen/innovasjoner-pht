@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{TITTEL}}</title>
+<meta name="claude:search" content="Nettsted om innovasjoner og prosjekter i Prehospital klinikk, med egne sider for prosjekter, siste nytt, ideer, Step Up-metoden og kontakt. Tegnet landskap med vei og ambulanse, og egne illustrasjoner på hver side.">
+<meta name="description" content="{{BESKRIVELSE}}">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+/* VOICE work, men varm: kolleger i ambulansetjenesten skal kjenne seg igjen
+   IDEA en utrykningstur: veien fra idé til drift er en vei gjennom et landskap
+   PICTURE landskap med vei og ambulanse på forsiden; hver underside har sin egen tegning og sin egen farge
+   COLOUR navy dominerer, lyseblått støtter, korall som aksent; Ideer gul, Step Up salvie, Kontakt navy med korall
+   TYPE Archivo + IBM Plex Sans
+   LAYOUT tittel øverst, bilde ved siden av på store skjermer, under hverandre på mobil */
+:root{color-scheme:light dark;
+--navy:light-dark(#00338D,#0B1E45);--navy2:light-dark(#002166,#071530);
+--blaa:light-dark(#5599EE,#7FB4F7);--lys:light-dark(#E7EEFA,#16233B);
+--bg:light-dark(#FFFFFF,#0D1526);--flate:light-dark(#F5F8FD,#141D2E);
+--ink:light-dark(#0E1A2E,#E6ECF7);--ink2:light-dark(#44536B,#A6B3C9);
+--line:light-dark(#D9E1EE,#2A3752);--sage:light-dark(#3F7A68,#8FB8AC);
+--gulf:light-dark(#FFF4CC,#2E2810);--sagef:light-dark(#E3EFEA,#16302A);
+--kor:#F26B4F;--ik1:light-dark(#00338D,#9FC2F7);--ik2:light-dark(#5599EE,#4F7FC9);--ik3:light-dark(#FFFFFF,#22304A)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "IBM Plex Sans","Segoe UI",Helvetica,Arial,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Archivo,"Segoe UI",Helvetica,Arial,sans-serif;margin:0;line-height:1.1;letter-spacing:-.02em;text-wrap:balance}
+a{color:inherit}
+.inner{max-width:1240px;margin:0 auto}
+.band{padding-block:clamp(28px,4vw,56px);padding-inline:max(5vw,16px)}
+:focus-visible{outline:2px solid var(--blaa);outline-offset:2px;border-radius:4px}
+.ia{fill:var(--ik1)}.ib{fill:var(--ik2)}.ic{fill:var(--ik3)}.id{fill:var(--kor)}
+.sa{stroke:var(--ik1)}.sb{stroke:var(--ik2)}.sc{stroke:var(--ik3)}.sd{stroke:var(--kor)}
+.knapp{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border-radius:999px;font-weight:600;text-decoration:none;background:var(--navy);color:#fff}
+.knapp:hover{filter:brightness(1.15)}
+.knapp.lys{background:var(--bg);color:var(--ink);border:1px solid var(--line)}
+.nav{position:sticky;top:0;z-index:20;background:var(--navy2);color:#fff;padding-inline:max(5vw,16px)}
+.nav .inner{display:flex;align-items:center;gap:4px 24px;flex-wrap:wrap;min-height:60px}
+.nav b{font-family:Archivo,sans-serif;font-weight:600;font-size:16px;margin-right:auto;padding:8px 0}
+.nav b a{text-decoration:none}
+.nav b span{font-weight:500;color:#B9C8E6}
+.lenker{display:flex;gap:4px 20px;overflow-x:auto;scrollbar-width:none}
+.lenker a{text-decoration:none;font-size:15px;color:#DCE6F7;padding:10px 0;white-space:nowrap;border-bottom:3px solid transparent}
+.lenker a:hover{color:#fff}
+.lenker a[aria-current=page]{color:#fff;font-weight:600;border-bottom-color:var(--kor)}
+@media (max-width:640px){.nav b{width:100%}.lenker{width:100%;padding-bottom:4px}}
+.sidehode{padding-block:clamp(32px,5vw,64px);padding-inline:max(5vw,16px)}
+.sidehode .inner{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px 48px;align-items:center}
+.sidehode h1{font-size:clamp(32px,4.4vw,50px)}
+.sidehode p{font-size:17px;max-width:56ch;margin:14px 0 0}
+.sidehode .bilde{justify-self:center;width:min(100%,260px);aspect-ratio:1}
+.sidehode .bilde svg{width:100%;height:100%;filter:drop-shadow(0 10px 18px rgba(14,26,46,.18))}
+@media (max-width:720px){.sidehode .inner{grid-template-columns:1fr}.sidehode .bilde{width:150px;justify-self:start;order:-1}}
+.fot{background:var(--navy2);color:#DCE6F7}
+.fot .inner{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:20px 40px}
+.fot h2{font-size:18px;color:#fff;margin-bottom:8px}
+.fot p{margin:0 0 6px;font-size:15px}
+.fot a{color:#fff}
+.fot small{color:#9FB1D3;font-size:13px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <symbol id="i-hjerte" viewBox="0 0 96 96"><path class="id" d="M48 82C20 64 10 48 10 33c0-12 10-20 21-20 8 0 14 5 17 11 3-6 9-11 17-11 11 0 21 8 21 20 0 15-10 31-38 49z"/><path d="M14 46h20l6-12 7 26 6-20 4 6h25" fill="none" class="sc" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/></symbol>
+ <symbol id="i-mikrofon" viewBox="0 0 96 96"><rect class="ia" x="16" y="12" width="22" height="42" rx="11"/><path d="M10 44c0 12 7 20 17 20s17-8 17-20" fill="none" class="sa" stroke-width="5" stroke-linecap="round"/><rect class="ia" x="24" y="63" width="6" height="12"/><rect class="ia" x="14" y="74" width="26" height="6" rx="3"/><rect class="ic sa" x="52" y="18" width="36" height="58" rx="5" stroke-width="3"/><rect class="ib" x="58" y="28" width="24" height="5" rx="2.5"/><rect class="ib" x="58" y="39" width="18" height="5" rx="2.5"/><rect class="ib" x="58" y="50" width="22" height="5" rx="2.5"/><rect class="id" x="58" y="61" width="12" height="5" rx="2.5"/></symbol>
+ <symbol id="i-ratt" viewBox="0 0 96 96"><circle cx="48" cy="48" r="33" fill="none" class="sa" stroke-width="9"/><path d="M17 44h22l9 10 9-10h22" fill="none" class="sa" stroke-width="8" stroke-linejoin="round"/><path class="ia" d="M43 54h10v26H43z"/><circle class="ib" cx="48" cy="50" r="9"/><rect class="id" x="44" y="11" width="8" height="10" rx="3"/></symbol>
+ <symbol id="i-video" viewBox="0 0 96 96"><rect class="ia" x="8" y="32" width="56" height="40" rx="7"/><path class="ib" d="M64 46l22-12v36L64 58z"/><circle class="ic" cx="30" cy="52" r="11"/><circle class="ib" cx="30" cy="52" r="5"/><path d="M50 22a14 14 0 0 1 14 0M45 14a24 24 0 0 1 24 0" fill="none" class="sd" stroke-width="5" stroke-linecap="round"/></symbol>
+ <symbol id="i-kart" viewBox="0 0 96 96"><rect class="ic sa" x="8" y="14" width="80" height="68" rx="8" stroke-width="3"/><path d="M22 66L40 36l18 20 18-28" fill="none" class="sb" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><circle class="ia" cx="22" cy="66" r="6"/><circle class="ia" cx="40" cy="36" r="6"/><circle class="ia" cx="58" cy="56" r="6"/><path class="id" d="M76 12c-7 0-12 5-12 12 0 8 12 20 12 20s12-12 12-20c0-7-5-12-12-12z"/><circle class="ic" cx="76" cy="24" r="4"/></symbol>
+ <symbol id="i-skjema" viewBox="0 0 96 96"><rect class="ia" x="16" y="12" width="64" height="76" rx="7"/><rect class="ic" x="23" y="22" width="50" height="60" rx="3"/><rect class="ib" x="34" y="7" width="28" height="12" rx="4"/><path d="M30 38l5 5 9-10M30 58l5 5 9-10" fill="none" class="sd" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><rect class="ib" x="50" y="36" width="17" height="5" rx="2.5"/><rect class="ib" x="50" y="56" width="17" height="5" rx="2.5"/></symbol>
+ <symbol id="i-ct" viewBox="0 0 96 96"><circle cx="50" cy="42" r="28" fill="none" class="sa" stroke-width="14"/><circle class="ic" cx="50" cy="42" r="14"/><rect class="ib" x="6" y="47" width="72" height="9" rx="4"/><rect class="ia" x="18" y="56" width="8" height="24"/><rect class="ia" x="10" y="78" width="70" height="6" rx="3"/><circle class="id" cx="50" cy="14" r="4"/></symbol>
+ <symbol id="i-ambulanse" viewBox="0 0 96 96"><rect class="ic sa" x="6" y="30" width="54" height="38" rx="4" stroke-width="3"/><path class="ic sa" d="M60 40h16l12 14v14H60z" stroke-width="3" stroke-linejoin="round"/><path class="ib" d="M66 45h8l7 9H66z"/><rect class="ib" x="6" y="52" width="82" height="7"/><path class="id" d="M28 37h6v6h6v6h-6v6h-6v-6h-6v-6h6z"/><rect class="ib" x="20" y="24" width="20" height="6" rx="2"/><circle class="ia" cx="24" cy="70" r="9"/><circle class="ia" cx="72" cy="70" r="9"/><circle class="ic" cx="24" cy="70" r="3"/><circle class="ic" cx="72" cy="70" r="3"/></symbol>
+ <symbol id="i-drone" viewBox="0 0 96 96"><path d="M24 26l48 44M72 26L24 70" class="sa" stroke-width="7" stroke-linecap="round"/><rect class="ia" x="36" y="38" width="24" height="20" rx="6"/><circle class="ib" cx="48" cy="48" r="5"/><g class="ib"><ellipse cx="22" cy="24" rx="16" ry="4"/><ellipse cx="74" cy="24" rx="16" ry="4"/><ellipse cx="22" cy="72" rx="16" ry="4"/><ellipse cx="74" cy="72" rx="16" ry="4"/></g><circle class="id" cx="48" cy="66" r="4"/></symbol>
+
+ <symbol id="i-avis" viewBox="0 0 96 96"><rect class="ia" x="10" y="16" width="70" height="66" rx="6"/><rect class="ic" x="16" y="22" width="58" height="54" rx="3"/><rect class="ib" x="22" y="28" width="46" height="8" rx="2"/><rect class="ib" x="22" y="42" width="20" height="18" rx="2"/><rect class="ib" x="46" y="42" width="22" height="5" rx="2"/><rect class="ib" x="46" y="51" width="18" height="5" rx="2"/><rect class="ib" x="22" y="65" width="46" height="5" rx="2"/><circle class="id" cx="80" cy="18" r="12"/><path d="M76 18l3 3 6-7" fill="none" class="sc" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+ <symbol id="i-pare" viewBox="0 0 96 96"><circle cx="48" cy="40" r="34" fill="#F4D35E" opacity=".25"/><path d="M48 12c-16 0-27 12-27 26 0 11 7 17 11 23 2 3 4 7 4 11h24c0-4 2-8 4-11 4-6 11-12 11-23 0-14-11-26-27-26z" fill="#F4D35E"/><path d="M40 38c0-6 4-10 9-10" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/><rect class="ib" x="36" y="74" width="24" height="7" rx="3"/><rect class="ib" x="39" y="83" width="18" height="6" rx="3"/></symbol>
+ <symbol id="i-trapp" viewBox="0 0 96 96"><path class="ib" d="M8 84h20V68h20V52h20V36h20v48z"/><path class="ia" d="M8 84h80v6H8z"/><path d="M78 36V12" class="sa" stroke-width="3"/><path class="id" d="M78 12h14l-4 6 4 6H78z"/></symbol>
+ <symbol id="i-kontakt" viewBox="0 0 96 96"><rect class="ia" x="8" y="22" width="56" height="40" rx="8"/><path class="ia" d="M18 62l-2 14 16-14z"/><rect class="ic" x="18" y="34" width="36" height="5" rx="2.5"/><rect class="ic" x="18" y="45" width="24" height="5" rx="2.5"/><rect class="ib" x="40" y="44" width="50" height="34" rx="8"/><path class="ib" d="M80 78l2 12-14-12z"/><circle class="ic" cx="54" cy="61" r="3.5"/><circle class="ic" cx="65" cy="61" r="3.5"/><circle class="ic" cx="76" cy="61" r="3.5"/></symbol>
+</svg>
+
+<nav class="nav" aria-label="Hovedmeny"><div class="inner">
+  <b><a href="index.html">Prehospital klinikk <span>· Innovasjon</span></a></b>
+  <div class="lenker">{{MENY}}</div>
+</div></nav>
+
+{{INNHOLD}}
+
+<footer class="fot band"><div class="inner">
+  <div><h2>Innovasjon i Prehospital klinikk</h2><p>Siden drives av fagsjef innovasjon i Prehospital klinikk og er ikke Vestre Vikens offisielle nettside. Innholdet hentes fra klinikkens innovasjonsportefølje. Illustrasjonene er tegnet for siden.</p></div>
+  <div><h2>Kontakt</h2><p>{{KONTAKT}}</p><p><a href="mailto:{{EPOST}}">{{EPOST}}</a></p><small>Sist oppdatert {{OPPDATERT}}</small></div>
+</div></footer>
+{{SKRIPT}}
+</body>
+</html>

@@ -1,0 +1,36 @@
+<style>
+.konthode{background:var(--navy);color:#fff}
+.konthode p{color:#DCE6F7}
+.konthode .bilde svg{--ik1:#FFFFFF;--ik2:#F26B4F;--ik3:#00338D}
+.kgrid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:18px}
+@media (max-width:800px){.kgrid{grid-template-columns:1fr}}
+.person{display:grid;grid-template-columns:96px minmax(0,1fr);gap:20px;align-items:center;background:var(--flate);border:1px solid var(--line);border-radius:16px;padding:24px}
+.initialer{width:96px;height:96px;border-radius:50%;background:var(--kor);color:#fff;display:grid;place-items:center;font-family:Archivo,sans-serif;font-size:34px;font-weight:700}
+.person h2{font-size:24px}
+.person p{margin:4px 0 0;color:var(--ink2)}
+.veier{display:grid;gap:12px;margin-top:18px}
+.vei2{display:flex;gap:14px;align-items:center;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.vei2 b{display:block}
+.vei2 span{color:var(--ink2);font-size:14px;overflow-wrap:anywhere}
+.vei2 i{flex:none;width:40px;height:40px;border-radius:10px;background:var(--lys);display:grid;place-items:center;font-style:normal;font-weight:700;color:var(--navy)}
+.om{background:var(--flate);border:1px solid var(--line);border-radius:16px;padding:24px}
+.om h2{font-size:22px}
+.om ul{margin:12px 0 0;padding-left:20px;display:grid;gap:8px}
+.om p{margin:14px 0 0;color:var(--ink2);font-size:15px}
+</style>
+<header class="sidehode konthode"><div class="inner">
+  <div><h1>Kontakt</h1><p>Har du spørsmål om et prosjekt, vil du være med i en utprøving, eller har du en idé? Ta kontakt.</p></div>
+  <div class="bilde" aria-hidden="true"><svg viewBox="0 0 96 96"><use href="#i-kontakt"/></svg></div>
+</div></header>
+<section class="band"><div class="inner kgrid">
+  <div>
+    <div class="person"><div class="initialer" aria-hidden="true">JR</div><div><h2>{{NAVN}}</h2><p>{{ROLLE}}</p></div></div>
+    <div class="veier">
+      <a class="vei2" href="mailto:{{EPOST}}" style="text-decoration:none"><i aria-hidden="true">@</i><div><b>E-post</b><span>{{EPOST}}</span></div></a>
+      <div class="vei2"><i aria-hidden="true">T</i><div><b>Teams</b><span>Søk opp {{NAVN}} i Teams og send en melding.</span></div></div>
+    </div>
+  </div>
+  <div class="om"><h2>Du kan ta kontakt om</h2>
+    <ul><li>en idé eller et forslag til forbedring</li><li>spørsmål om et av prosjektene</li><li>ønske om å være med i en utprøving eller arbeidsgruppe</li><li>samarbeid med andre tjenester eller helseforetak</li></ul>
+    <p>Ikke send pasientopplysninger eller detaljer fra konkrete oppdrag på e-post eller Teams.</p></div>
+</div></section>

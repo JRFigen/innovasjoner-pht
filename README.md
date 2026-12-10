@@ -7,8 +7,8 @@ Adresse: https://jrfigen.github.io/innovasjoner-pht/
 ## Filene
 
 - `innhold.json`: alt innholdet på siden. Det er bare denne filen som endres ved vanlige oppdateringer.
-- `mal.html`: utseendet. Endres bare når designet skal endres.
-- `bygg.py`: sjekker innholdet og lager den ferdige siden i mappen `public/`.
+- `maler/`: utseendet. `ramme.html` har meny og bunntekst som er felles, og hver side har sin egen mal (forside, nytt, ideer, stepup, kontakt). Endres bare når designet skal endres.
+- `bygg.py`: sjekker innholdet og lager de ferdige sidene i mappen `public/`.
 - `.github/workflows/publiser.yml`: bygger og publiserer siden automatisk på GitHub Pages ved hver endring.
 
 ## Bygge siden på egen maskin
@@ -48,3 +48,7 @@ Hvert prosjekt har:
 Etter dette publiseres siden på nytt hver gang `innhold.json` endres.
 
 `utelatt` er en liste med koder fagsjef har bestemt at ikke skal vises på siden. De skal heller ikke foreslås på nytt.
+
+## Bilder
+
+Legg bildet i mappen `bilder/` og sett `bilde` (for eksempel `bilder/troponin.jpg`) og `bildetekst` (en kort beskrivelse av hva bildet viser) på prosjektet i `innhold.json`. Uten bilde vises tegningen som står i `ikon`. Ingen pasienter på bildene, og personer som kan kjennes igjen, må ha samtykket.

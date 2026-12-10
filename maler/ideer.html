@@ -1,0 +1,50 @@
+<style>
+.idehode{background:var(--gulf)}
+.idetall{display:flex;align-items:baseline;gap:14px;margin-top:22px}
+.idetall b{font-family:Archivo,sans-serif;font-size:clamp(56px,8vw,88px);line-height:.9;color:var(--navy)}
+:root[data-theme=dark] .idetall b{color:#F4D35E}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .idetall b{color:#F4D35E}}
+.idetall span{font-size:17px;max-width:24ch}
+.steg{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;counter-reset:s}
+.steg li{position:relative;background:var(--flate);border:1px solid var(--line);border-radius:14px;padding:18px 16px 16px;counter-increment:s}
+.steg li::before{content:counter(s);display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:#F4D35E;color:#3A2E00;font-family:Archivo,sans-serif;font-weight:700;font-size:18px;margin-bottom:10px}
+.steg li:not(:last-child)::after{content:"";position:absolute;right:-12px;top:34px;width:10px;height:10px;border-top:3px solid var(--blaa);border-right:3px solid var(--blaa);transform:rotate(45deg)}
+.steg h3{font-size:17px}
+.steg p{margin:6px 0 0;font-size:15px;color:var(--ink2)}
+.steg a{color:inherit;font-weight:600}
+@media (max-width:900px){.steg{grid-template-columns:1fr}.steg li:not(:last-child)::after{right:auto;left:30px;top:auto;bottom:-12px;transform:rotate(135deg)}}
+.todel{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px}
+@media (max-width:800px){.todel{grid-template-columns:1fr}}
+.boks{border-radius:16px;padding:24px 26px;border:1px solid var(--line);background:var(--flate)}
+.boks.send{background:var(--navy);color:#fff;border:0}
+.boks h2{font-size:24px}
+.boks ul{margin:12px 0 0;padding-left:20px;display:grid;gap:8px}
+.boks p{margin:12px 0 0}
+.boks.send a.knapp{background:#F4D35E;color:#3A2E00;margin-top:16px}
+.hjelp{color:var(--ink2);font-size:14px}
+.boks.send .hjelp{color:#B9C8E6}
+</style>
+<header class="sidehode idehode"><div class="inner">
+  <div><h1>Ideer og forslag</h1><p>Mange av de beste forbedringene kommer fra dem som står i tjenesten hver dag. Her ser du hvordan en idé blir tatt imot, og hvordan du sender inn din egen.</p>
+    <div class="idetall"><b>{{ANTIDE}}</b><span>ideer ligger i idémottaket og vurderes nå</span></div></div>
+  <div class="bilde" aria-hidden="true"><svg viewBox="0 0 96 96"><use href="#i-pare"/></svg></div>
+</div></header>
+<section class="band"><div class="inner">
+  <h2 style="font-size:clamp(24px,3vw,32px);margin-bottom:18px">Slik blir en idé tatt imot</h2>
+  <ol class="steg">
+    <li><h3>Du sender inn</h3><p>Fortell hva problemet er, og gjerne hva du tror kan hjelpe.</p></li>
+    <li><h3>Første vurdering</h3><p>Ideen blir lest, beskrevet og prioritert. Du får svar.</p></li>
+    <li><h3>Skal vi se på den?</h3><p>Klinikkdirektørens stab avgjør om ideen skal utredes videre.</p></li>
+    <li><h3>Step Up</h3><p>Ideen utredes i faser før det besluttes noe. <a href="stepup.html">Hva er Step Up?</a></p></li>
+    <li><h3>Prosjekt eller forbedring</h3><p>Holder ideen, blir den gjennomført og fulgt opp. Holder den ikke, stopper vi tidlig.</p></li>
+  </ol>
+</div></section>
+<section class="band" style="padding-top:0"><div class="inner todel">
+  <div class="boks"><h2>Hva gjør en idé lett å vurdere?</h2>
+    <ul><li>Hva er problemet, og hvem merker det?</li><li>Hvor ofte skjer det?</li><li>Hva skjer hvis vi ikke gjør noe?</li><li>Har du et forslag til løsning? Det er fint, men ikke nødvendig.</li></ul>
+    <p class="hjelp">Ikke skriv navn på pasienter eller detaljer fra konkrete oppdrag.</p></div>
+  <div class="boks send"><h2>Send inn din idé</h2>
+    <p>Send en e-post eller en melding i Teams til {{KONTAKT_KORT}}. Alle forslag blir lest og besvart.</p>
+    <a class="knapp" href="mailto:{{EPOST}}?subject=Idé%20til%20innovasjon%20i%20Prehospital%20klinikk">Send e-post</a>
+    <p class="hjelp">E-post: {{EPOST}}</p></div>
+</div></section>

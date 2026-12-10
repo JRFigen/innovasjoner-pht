@@ -1,10 +1,10 @@
-"""Bygger nettsiden «Innovasjon i Prehospital klinikk».
+"""Bygger nettstedet «Innovasjon i Prehospital klinikk».
 
-Leser innhold.json, sjekker at innholdet er gyldig, og skriver en ferdig
-nettside til mappen public/. Krever bare Python 3.9 eller nyere.
+Leser innhold.json, sjekker at innholdet er gyldig, og skriver ferdige
+sider til mappen public/. Krever bare Python 3.9 eller nyere.
 
 Bruk:
-    python bygg.py            bygg siden
+    python bygg.py            bygg sidene
     python bygg.py --sjekk    bare sjekk innholdet, ikke bygg
 """
 import datetime
@@ -15,9 +15,34 @@ import sys
 from pathlib import Path
 
 ROT = Path(__file__).parent
+MALER = ROT / "maler"
 IKONER = {"hjerte", "mikrofon", "ratt", "video", "kart", "skjema", "ct", "ambulanse", "drone"}
 MND = ["januar", "februar", "mars", "april", "mai", "juni", "juli",
        "august", "september", "oktober", "november", "desember"]
+
+# Sidene i menyen: filnavn, mal, menytekst, tittel, beskrivelse
+SIDER = [
+    ("index.html", "forside.html", "Prosjekter", "Innovasjon i Prehospital klinikk",
+     "Oversikt over innovasjoner og prosjekter i Prehospital klinikk: hvor hvert prosjekt står på veien fra idé til drift."),
+    ("nytt.html", "nytt.html", "Siste nytt", "Siste nytt · Innovasjon i Prehospital klinikk",
+     "Det siste som har skjedd i innovasjonsprosjektene i Prehospital klinikk."),
+    ("ideer.html", "ideer.html", "Ideer", "Ideer og forslag · Innovasjon i Prehospital klinikk",
+     "Slik blir ideer og forslag tatt imot i Prehospital klinikk, og slik sender du inn din egen."),
+    ("stepup.html", "stepup.html", "Hva er Step Up?", "Hva er Step Up? · Innovasjon i Prehospital klinikk",
+     "Step Up er metoden Prehospital klinikk bruker for å utrede ideer før det besluttes noe."),
+    ("kontakt.html", "kontakt.html", "Kontakt", "Kontakt · Innovasjon i Prehospital klinikk",
+     "Kontakt fagsjef innovasjon i Prehospital klinikk."),
+]
+
+FILTER_SKRIPT = """<script>
+{
+const f=document.getElementById('filter');
+if(f){const knapper=f.querySelectorAll('button');const kort=document.querySelectorAll('.kort');
+f.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const t=b.dataset.t;
+knapper.forEach(k=>k.setAttribute('aria-pressed',String(k===b)));
+kort.forEach(k=>{k.hidden=!(t==='Alle'||k.dataset.tj.split('|').includes(t))});});}
+}
+</script>"""
 
 
 def e(tekst):
@@ -36,6 +61,9 @@ def dato(iso, alltid_aar=False):
 def sjekk(data):
     """Returnerer en liste med feil. Tom liste betyr at innholdet er gyldig."""
     feil = []
+    for felt in ("oppdatert", "navn", "rolle", "kontakt", "epost", "tjenester", "steg", "prosjekter"):
+        if felt not in data:
+            feil.append(f"mangler feltet «{felt}» øverst i filen")
     antall_steg = len(data.get("steg", []))
     koder = set()
     for p in data.get("prosjekter", []):
@@ -46,6 +74,8 @@ def sjekk(data):
         if k in koder:
             feil.append(f"{k}: koden er brukt to ganger")
         koder.add(k)
+        if k in data.get("utelatt", []):
+            feil.append(f"{k}: står i «utelatt», men har likevel et prosjektkort")
         if not isinstance(p.get("steg"), int) or not 0 <= p.get("steg", -1) < antall_steg:
             feil.append(f"{k}: «steg» må være et tall fra 0 til {antall_steg - 1}")
         if p.get("synlighet") not in ("åpen", "skjult"):
@@ -74,11 +104,20 @@ def sjekk(data):
     return feil
 
 
-def bygg(data):
-    steg = data["steg"]
-    synlige = [p for p in data["prosjekter"] if p["synlighet"] == "åpen"]
+def ikon(navn, klasse=""):
+    if not navn:
+        return ""
+    return f'<svg class="{klasse}" viewBox="0 0 96 96" aria-hidden="true"><use href="#i-{e(navn)}"/></svg>'
 
-    # Rutekartet
+
+def hendelser(data, synlige):
+    h = [(p["nytt"]["dato"], p) for p in synlige if p.get("nytt")]
+    h.sort(key=lambda x: x[0], reverse=True)
+    return h
+
+
+def forside(data, synlige):
+    steg = data["steg"]
     rute = []
     for i, s in enumerate(steg):
         her = [p for p in synlige if p["steg"] == i]
@@ -86,21 +125,21 @@ def bygg(data):
         if her:
             koder = "".join(f'<a href="#p-{e(p["kode"])}">{e(p["kode"])}</a>' for p in her)
         elif i == 0 and data.get("ideer"):
-            koder = '<a href="#ideer">Se ideer</a>'
+            koder = '<a href="ideer.html">Se ideer</a>'
         else:
             koder = "<em>Ingen ennå</em>"
+        if s["navn"] == "Step Up":
+            koder += '<a href="stepup.html" class="hva">Hva er Step Up?</a>'
         rute.append(
             f'<li class="st{" drift" if i == len(steg) - 1 else ""}"><div class="prikk"></div>'
             f'<div class="sth"><b>{antall}</b><h2>{e(s["navn"])}</h2></div><p>{e(s["tekst"])}</p>'
             f'<div class="koder">{koder}</div></li>')
 
-    # Filterknapper: bare tjenester som faktisk har prosjekter
     brukt = ["Alle"] + [t for t in data["tjenester"] if any(t in p["tjenester"] for p in synlige)]
     filter_html = "".join(
         f'<button type="button" data-t="{e(t)}" aria-pressed="{"true" if t == "Alle" else "false"}">{e(t)}</button>'
         for t in brukt)
 
-    # Prosjektkort, lengst kommet først
     kort = []
     for p in sorted(synlige, key=lambda p: -p["steg"]):
         spor = "".join(
@@ -113,10 +152,9 @@ def bygg(data):
                 else '<span class="tom">Ingenting nytt ennå</span>')
         if p.get("bilde"):
             topp = (f'<div class="kbilde foto"><img src="{e(p["bilde"])}" alt="{e(p["bildetekst"])}" loading="lazy">'
-                    f'<span class="kode" style="position:absolute;right:16px;top:16px">{e(p["kode"])}</span></div>')
+                    f'<span class="kode">{e(p["kode"])}</span></div>')
         else:
-            ikon = f'<svg aria-hidden="true"><use href="#i-{e(p["ikon"])}"/></svg>' if p.get("ikon") else ""
-            topp = f'<div class="kbilde">{ikon}<span class="kode">{e(p["kode"])}</span></div>'
+            topp = f'<div class="kbilde">{ikon(p.get("ikon"))}<span class="kode">{e(p["kode"])}</span></div>'
         kort.append(
             f'<article class="kort" id="p-{e(p["kode"])}" data-tj="{e("|".join(p["tjenester"]))}">{topp}'
             f'<div class="ktopp"><h3>{e(p["navn"])}</h3>'
@@ -127,32 +165,70 @@ def bygg(data):
             f'<div class="rad"><span>Siste nytt</span><span>{nytt}</span></div>'
             f'<div class="rad"><span>Kontakt</span><span>{e(p["kontakt"])}</span></div></div></article>')
 
-    # Siste nytt fra prosjektene og avsluttede saker, nyeste først
-    hendelser = [(p["nytt"]["dato"], p["kode"], p["nytt"]["tekst"]) for p in synlige if p.get("nytt")]
-    hendelser += [(a["dato"], a["kode"], a["tekst"]) for a in data.get("avsluttet", [])]
-    hendelser.sort(reverse=True)
-    nytt_html = "".join(
-        f'<li><span class="d">{e(dato(d))}</span><span class="t"><a href="#p-{e(k)}">{e(k)}</a>{e(t)}</span></li>'
-        for d, k, t in hendelser)
+    h = hendelser(data, synlige)
+    siste = (f'<p><b>{e(dato(h[0][0]))}</b> · {e(h[0][1]["kode"])}: {e(h[0][1]["nytt"]["tekst"])}</p>'
+             if h else "<p>Ingenting nytt ennå.</p>")
+    snarveier = f'''<style>
+.snar{{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}}
+@media (max-width:900px){{.snar{{grid-template-columns:1fr}}}}
+.snar a{{position:relative;display:flex;flex-direction:column;gap:6px;text-decoration:none;border-radius:16px;padding:22px 22px 22px 112px;min-height:150px;transition:transform .15s}}
+.snar a:hover{{transform:translateY(-2px)}}
+.snar svg{{position:absolute;left:20px;top:22px;width:76px;height:76px}}
+.snar h2{{font-size:22px}}
+.snar p{{margin:0;font-size:15px}}
+.snar .gaa{{margin-top:auto;font-weight:600;font-size:14px}}
+.s1{{background:var(--lys)}}.s2{{background:var(--gulf)}}.s3{{background:var(--sagef)}}
+</style>
+<section class="band" style="padding-top:0"><div class="inner snar">
+  <a class="s1" href="nytt.html">{ikon("avis")}<h2>Siste nytt</h2>{siste}<span class="gaa">Alt som har skjedd →</span></a>
+  <a class="s2" href="ideer.html">{ikon("pare")}<h2>{e(data.get("ideer", 0))} ideer vurderes</h2><p>Se hvordan en idé blir tatt imot, og send inn din egen.</p><span class="gaa">Til ideene →</span></a>
+  <a class="s3" href="stepup.html">{ikon("trapp")}<h2>Hva er Step Up?</h2><p>Metoden vi bruker for å utrede en idé før det besluttes noe.</p><span class="gaa">Les om Step Up →</span></a>
+</div></section>'''
+    return {"{{RUTE}}": "".join(rute), "{{FILTER}}": filter_html, "{{KORT}}": "".join(kort),
+            "{{SNARVEIER}}": snarveier}
 
-    avsluttet = "".join(
-        f'<li id="p-{e(a["kode"])}"><b>{e(a["navn"])}</b><small>{e(dato(a["dato"]))}</small>{e(a["tekst"])}</li>'
-        for a in data.get("avsluttet", [])) or "<li>Ingen saker er avsluttet ennå.</li>"
 
-    side = (ROT / "mal.html").read_text(encoding="utf-8")
-    bytt = {
-        "{{RUTE}}": "".join(rute),
-        "{{FILTER}}": filter_html,
-        "{{KORT}}": "".join(kort),
-        "{{NYTT}}": nytt_html,
-        "{{ANTIDE}}": e(data.get("ideer", 0)),
-        "{{AVSLUTTET}}": avsluttet,
-        "{{KONTAKT}}": e(data["kontakt"]),
-        "{{EPOST}}": e(data["epost"]),
+def nyttside(data, synlige):
+    h = hendelser(data, synlige)
+    if not h:
+        liste = '<li class="hend"><div></div><div class="hkort"><div></div><p>Ingenting nytt ennå.</p></div></li>'
+    else:
+        liste = "".join(
+            f'<li class="hend"><div class="dag"><b>{datetime.date.fromisoformat(d).day}</b>'
+            f'<span>{MND[datetime.date.fromisoformat(d).month - 1][:3]} {datetime.date.fromisoformat(d).year}</span></div>'
+            f'<div class="hkort">{ikon(p.get("ikon"))}<div><span class="kodebit">{e(p["kode"])}</span>'
+            f'<h2>{e(p["navn"])}</h2><p>{e(p["nytt"]["tekst"])}</p>'
+            f'<a class="mer" href="index.html#p-{e(p["kode"])}">Se prosjektet</a></div></div></li>'
+            for d, p in h)
+    avsl = data.get("avsluttet", [])
+    avsl_html = ""
+    if avsl:
+        avsl_html = ('<section class="avslband band"><div class="inner"><h2>Avsluttede saker</h2><ul>'
+                     + "".join(f'<li><b>{e(a["navn"])}</b><small>{e(dato(a["dato"]))}</small>{e(a["tekst"])}</li>'
+                               for a in avsl)
+                     + "</ul></div></section>")
+    return {"{{HENDELSER}}": liste, "{{AVSLUTTET_SEKSJON}}": avsl_html}
+
+
+def bygg_side(data, fil, mal, tittel, beskrivelse, bytt):
+    aktiv = ' aria-current="page"'
+    meny = "".join(
+        f'<a href="{f}"{aktiv if f == fil else ""}>{e(navn)}</a>' for f, _, navn, _, _ in SIDER)
+    side = (MALER / "ramme.html").read_text(encoding="utf-8")
+    side = side.replace("{{INNHOLD}}", (MALER / mal).read_text(encoding="utf-8"))
+    felles = {
+        "{{TITTEL}}": e(tittel), "{{BESKRIVELSE}}": e(beskrivelse), "{{MENY}}": meny,
+        "{{SKRIPT}}": FILTER_SKRIPT if fil == "index.html" else "",
+        "{{ANTIDE}}": e(data.get("ideer", 0)), "{{KONTAKT}}": e(data["kontakt"]),
+        "{{KONTAKT_KORT}}": e(f'{data["rolle"].split(",")[0].lower()} {data["navn"]}'),
+        "{{NAVN}}": e(data["navn"]), "{{ROLLE}}": e(data["rolle"]), "{{EPOST}}": e(data["epost"]),
         "{{OPPDATERT}}": e(dato(data["oppdatert"], alltid_aar=True)),
     }
-    for nokkel, verdi in bytt.items():
+    for nokkel, verdi in {**bytt, **felles}.items():
         side = side.replace(nokkel, verdi)
+    if "{{" in side:
+        start = side.index("{{")
+        raise SystemExit(f"{fil}: ukjent plassholder {side[start:start + 30]}")
     return side
 
 
@@ -160,19 +236,22 @@ def main():
     data = json.loads((ROT / "innhold.json").read_text(encoding="utf-8"))
     feil = sjekk(data)
     if feil:
-        print("Innholdet har feil, siden er ikke bygget:")
+        print("Innholdet har feil, sidene er ikke bygget:")
         for f in feil:
             print("  -", f)
         sys.exit(1)
     if "--sjekk" in sys.argv:
         print("Innholdet er gyldig.")
         return
+    synlige = [p for p in data["prosjekter"] if p["synlighet"] == "åpen"]
+    ekstra = {"index.html": forside(data, synlige), "nytt.html": nyttside(data, synlige)}
     ut = ROT / "public"
     ut.mkdir(exist_ok=True)
-    (ut / "index.html").write_text(bygg(data), encoding="utf-8")
+    for fil, mal, _, tittel, beskrivelse in SIDER:
+        (ut / fil).write_text(bygg_side(data, fil, mal, tittel, beskrivelse, ekstra.get(fil, {})), encoding="utf-8")
     if (ROT / "bilder").is_dir():
         shutil.copytree(ROT / "bilder", ut / "bilder", dirs_exist_ok=True)
-    print(f"Bygget {ut / 'index.html'}")
+    print(f"Bygget {len(SIDER)} sider i {ut}")
 
 
 if __name__ == "__main__":
