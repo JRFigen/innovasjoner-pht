@@ -52,3 +52,5 @@ Etter dette publiseres siden på nytt hver gang `innhold.json` endres.
 ## Bilder
 
 Legg bildet i mappen `bilder/` og sett `bilde` (for eksempel `bilder/troponin.jpg`) og `bildetekst` (en kort beskrivelse av hva bildet viser) på prosjektet i `innhold.json`. Uten bilde vises tegningen som står i `ikon`. Ingen pasienter på bildene, og personer som kan kjennes igjen, må ha samtykket.
+
+`toppbilde` er bildet bak toppen på forsiden, og `tallbilde` er bildet bak båndet med nøkkeltall. Begge har `bilde` og `tekst` (beskrivelse for skjermlesere). Tallene i båndet regnes ut av innholdet.
