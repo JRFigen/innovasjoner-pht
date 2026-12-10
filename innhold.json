@@ -189,9 +189,7 @@
       "nytt": null,
       "kontakt": "Fagsjef innovasjon",
       "synlighet": "åpen",
-      "ikon": "ambulanse",
-      "bilde": "bilder/ambulanser-i-kolonne.jpg",
-      "bildetekst": "Flere ambulanser med blålys etter hverandre i en bygate om kvelden"
+      "ikon": "ambulanse"
     }
   ],
   "ideer": 5,
@@ -208,8 +206,8 @@
       "tekst": "Ambulanse og luftambulansehelikopter i fjellet i kveldslys"
     },
     {
-      "bilde": "bilder/ambulanse-ved-stasjonen.jpg",
-      "tekst": "Ambulanse ved ambulansestasjonen en vinterdag"
+      "bilde": "bilder/ambulanser-i-kolonne.jpg",
+      "tekst": "Ambulanser med blålys etter hverandre i bygata"
     }
   ]
 }
