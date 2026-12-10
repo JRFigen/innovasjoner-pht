@@ -12,6 +12,7 @@ import html
 import json
 import shutil
 import sys
+import urllib.parse
 from pathlib import Path
 
 ROT = Path(__file__).parent
@@ -33,6 +34,16 @@ SIDER = [
     ("kontakt.html", "kontakt.html", "Kontakt", "Kontakt · Innovasjon i Prehospital klinikk",
      "Kontakt fagsjef innovasjon i Prehospital klinikk."),
 ]
+
+NEDTELLING_SKRIPT = """<script>
+{
+const idag=new Date();idag.setHours(0,0,0,0);
+document.querySelectorAll('[data-dato]').forEach(el=>{const [y,m,d]=el.dataset.dato.split('-').map(Number);
+const n=Math.round((new Date(y,m-1,d)-idag)/86400000);
+if(n<0){el.closest('li').remove();return}
+el.textContent=n===0?'i dag':n===1?'i morgen':'om '+n+' dager';});
+}
+</script>"""
 
 FILTER_SKRIPT = """<script>
 {
@@ -165,6 +176,9 @@ def forside(data, synlige):
             f'<div class="rad"><span>Siste nytt</span><span>{nytt}</span></div>'
             f'<div class="rad"><span>Kontakt</span><span>{e(p["kontakt"])}</span></div></div></article>')
 
+    k = kommende(synlige)
+    neste_txt = (f'<p class="neste"><b>Neste:</b> {e(dato(k[0]["neste"]["dato"]))} · {e(k[0]["kode"])}: {e(k[0]["neste"]["hva"])}</p>'
+                 if k else "")
     h = hendelser(data, synlige)
     siste = (f'<p><b>{e(dato(h[0][0]))}</b> · {e(h[0][1]["kode"])}: {e(h[0][1]["nytt"]["tekst"])}</p>'
              if h else "<p>Ingenting nytt ennå.</p>")
@@ -177,10 +191,11 @@ def forside(data, synlige):
 .snar h2{{font-size:22px}}
 .snar p{{margin:0;font-size:15px}}
 .snar .gaa{{margin-top:auto;font-weight:600;font-size:14px}}
+.snar .neste{{border-top:1px solid var(--line);padding-top:6px}}
 .s1{{background:var(--lys)}}.s2{{background:var(--gulf)}}.s3{{background:var(--sagef)}}
 </style>
 <section class="band" style="padding-top:0"><div class="inner snar">
-  <a class="s1" href="nytt.html">{ikon("avis")}<h2>Siste nytt</h2>{siste}<span class="gaa">Alt som har skjedd →</span></a>
+  <a class="s1" href="nytt.html">{ikon("avis")}<h2>Siste nytt</h2>{siste}{neste_txt}<span class="gaa">Hva kommer, og alt som har skjedd →</span></a>
   <a class="s2" href="ideer.html">{ikon("pare")}<h2>{e(data.get("ideer", 0))} ideer vurderes</h2><p>Se hvordan en idé blir tatt imot, og send inn din egen.</p><span class="gaa">Til ideene →</span></a>
   <a class="s3" href="stepup.html">{ikon("trapp")}<h2>Hva er Step Up?</h2><p>Metoden vi bruker for å utrede en idé før det besluttes noe.</p><span class="gaa">Les om Step Up →</span></a>
 </div></section>'''
@@ -188,7 +203,37 @@ def forside(data, synlige):
             "{{SNARVEIER}}": snarveier}
 
 
+def kommende(synlige):
+    idag = datetime.date.today().isoformat()
+    k = [p for p in synlige if p["neste"].get("dato") and p["neste"]["dato"] >= idag]
+    return sorted(k, key=lambda p: p["neste"]["dato"])
+
+
+def nedtelling(iso):
+    dager = (datetime.date.fromisoformat(iso) - datetime.date.today()).days
+    return "i dag" if dager == 0 else "i morgen" if dager == 1 else f"om {dager} dager"
+
+
+def meld_ide(data):
+    emne = "Idé til innovasjon i Prehospital klinikk"
+    tekst = ("Hva er problemet, og hvem merker det?\n\n\n"
+             "Hvor ofte skjer det?\n\n\n"
+             "Hva skjer hvis vi ikke gjør noe?\n\n\n"
+             "Har du et forslag til løsning? (ikke nødvendig)\n\n\n"
+             "Hvilken tjeneste eller stasjon gjelder det?\n\n\n"
+             "Ikke skriv navn på pasienter eller detaljer fra konkrete oppdrag.")
+    return (f'mailto:{data["epost"]}?subject={urllib.parse.quote(emne)}'
+            f'&body={urllib.parse.quote(tekst)}')
+
+
 def nyttside(data, synlige):
+    k = kommende(synlige)
+    kommer = "".join(
+        f'<li class="kkort">{ikon(p.get("ikon"))}<span class="nedtelling" data-dato="{e(p["neste"]["dato"])}">'
+        f'{e(nedtelling(p["neste"]["dato"]))}</span><span class="kd">{e(dato(p["neste"]["dato"]))}</span>'
+        f'<h3>{e(p["neste"]["hva"])}</h3><p>{e(p["kode"])} · {e(p["navn"])}</p>'
+        f'<a href="index.html#p-{e(p["kode"])}">Se prosjektet</a></li>'
+        for p in k) or '<li>Ingen datoer er satt for de neste stegene ennå.</li>'
     h = hendelser(data, synlige)
     if not h:
         liste = '<li class="hend"><div></div><div class="hkort"><div></div><p>Ingenting nytt ennå.</p></div></li>'
@@ -207,7 +252,7 @@ def nyttside(data, synlige):
                      + "".join(f'<li><b>{e(a["navn"])}</b><small>{e(dato(a["dato"]))}</small>{e(a["tekst"])}</li>'
                                for a in avsl)
                      + "</ul></div></section>")
-    return {"{{HENDELSER}}": liste, "{{AVSLUTTET_SEKSJON}}": avsl_html}
+    return {"{{HENDELSER}}": liste, "{{AVSLUTTET_SEKSJON}}": avsl_html, "{{KOMMER}}": kommer}
 
 
 # Hvor ambulansen står i landskapsstripen på hver underside, så den «kjører» gjennom nettstedet
@@ -236,7 +281,8 @@ def bygg_side(data, fil, mal, tittel, beskrivelse, bytt):
     side = side.replace("{{INNHOLD}}", (MALER / mal).read_text(encoding="utf-8"))
     felles = {
         "{{TITTEL}}": e(tittel), "{{BESKRIVELSE}}": e(beskrivelse), "{{MENY}}": meny,
-        "{{SKRIPT}}": FILTER_SKRIPT if fil == "index.html" else "",
+        "{{SKRIPT}}": {"index.html": FILTER_SKRIPT, "nytt.html": NEDTELLING_SKRIPT}.get(fil, ""),
+        "{{MELD_IDE}}": e(meld_ide(data)),
         "{{LANDSTRIPE}}": landstripe(fil),
         "{{ANTIDE}}": e(data.get("ideer", 0)), "{{KONTAKT}}": e(data["kontakt"]),
         "{{KONTAKT_KORT}}": e(f'{data["rolle"].split(",")[0].lower()} {data["navn"]}'),

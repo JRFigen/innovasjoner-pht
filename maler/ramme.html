@@ -45,7 +45,9 @@ a{color:inherit}
 .lenker a{text-decoration:none;font-size:15px;color:#DCE6F7;padding:10px 0;white-space:nowrap;border-bottom:3px solid transparent}
 .lenker a:hover{color:#fff}
 .lenker a[aria-current=page]{color:#fff;font-weight:600;border-bottom-color:var(--kor)}
-@media (max-width:640px){.nav b{width:100%}.lenker{width:100%;flex-wrap:wrap;gap:0 16px;padding-bottom:4px}.lenker a{padding:6px 0}}
+.meld{flex:none;text-decoration:none;font-weight:700;font-size:14px;background:var(--kor);color:#fff;border-radius:999px;padding:9px 16px;white-space:nowrap}
+.meld:hover{filter:brightness(1.1)}
+@media (max-width:640px){.nav b{width:auto;margin-right:auto}.nav b span{display:none}.meld{padding:7px 12px;order:1}.lenker{order:2}.lenker{width:100%;flex-wrap:wrap;gap:0 16px;padding-bottom:4px}.lenker a{padding:6px 0}}
 .sidehode{padding-block:clamp(32px,5vw,64px);padding-inline:max(5vw,16px)}
 .sidehode .inner{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px 48px;align-items:center}
 .sidehode h1{font-size:clamp(32px,4.4vw,50px)}
@@ -90,6 +92,7 @@ a{color:inherit}
 <nav class="nav" aria-label="Hovedmeny"><div class="inner">
   <b><a href="index.html">Prehospital klinikk <span>· Innovasjon</span></a></b>
   <div class="lenker">{{MENY}}</div>
+  <a class="meld" href="{{MELD_IDE}}">Meld en idé</a>
 </div></nav>
 
 {{INNHOLD}}
