@@ -208,8 +208,8 @@ def forside(data, synlige):
     fotoband = ""
     if fb:
         figurer = "".join(
-            f'<figure class="foto{" stor" if i == 0 else ""}"><img src="{e(x["bilde"])}" alt="{e(x["tekst"])}" loading="lazy">'
-            f'<figcaption>{e(x["tekst"])}</figcaption></figure>' for i, x in enumerate(fb))
+            f'<figure class="foto{" stor" if i == 0 else ""}"><img src="{e(x["bilde"])}" alt="{e(x["tekst"])}" loading="lazy"></figure>'
+            for i, x in enumerate(fb))
         fotoband = f'''<style>
 .fotoband{{display:grid;grid-template-columns:2fr 1fr;gap:16px;padding-top:clamp(28px,4vw,48px)}}
 .foto{{position:relative;margin:0;border-radius:16px;overflow:hidden;min-height:220px;background:var(--lys)}}
