@@ -46,3 +46,5 @@ Hvert prosjekt har:
 4. Siden publiseres etter et par minutter på `https://<brukernavn>.github.io/innovasjon-pht/`.
 
 Etter dette publiseres siden på nytt hver gang `innhold.json` endres.
+
+`utelatt` er en liste med koder fagsjef har bestemt at ikke skal vises på siden. De skal heller ikke foreslås på nytt.
