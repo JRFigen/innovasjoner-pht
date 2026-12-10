@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Innovasjon i Prehospital klinikk</title>
+<meta name="claude:search" content="Oversiktsside over innovasjoner og prosjekter i Prehospital klinikk. Viser hvor hvert prosjekt står på veien fra idé til drift, siste nytt, neste steg og kontakt. Ser ut som en rutekart-plansje i blått med prosjektkort under.">
+<meta name="description" content="Oversikt over innovasjoner og prosjekter i Prehospital klinikk: hvor hvert prosjekt står på veien fra idé til drift, siste nytt og neste steg.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+/* VOICE work: saklig, ryddig, for kolleger og samarbeidspartnere
+   IDEA et rutekart, slik linjekart på en stasjon viser hvor hvert tog er
+   PICTURE én tykk rute fra Idé via Step Up og Gjennomføring til Drift, med prosjektene som stopp
+   COLOUR navy som dominerende felt, lyseblått støttefelt, salviegrønt for drift
+   TYPE Archivo + IBM Plex Sans
+   LAYOUT tittel øverst, ruten i full bredde under; på mobil går ruten loddrett */
+:root{color-scheme:light dark;
+--navy:light-dark(#00338D,#0B1E45);--navy2:light-dark(#002166,#071530);
+--blaa:light-dark(#5599EE,#7FB4F7);--lys:light-dark(#E7EEFA,#16233B);
+--bg:light-dark(#FFFFFF,#0D1526);--flate:light-dark(#F5F8FD,#141D2E);
+--ink:light-dark(#0E1A2E,#E6ECF7);--ink2:light-dark(#44536B,#A6B3C9);
+--line:light-dark(#D9E1EE,#2A3752);--sage:light-dark(#3F7A68,#8FB8AC)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "IBM Plex Sans","Segoe UI",Helvetica,Arial,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Archivo,"Segoe UI",Helvetica,Arial,sans-serif;margin:0;line-height:1.1;letter-spacing:-.02em;text-wrap:balance}
+a{color:inherit}
+.inner{max-width:1240px;margin:0 auto}
+.band{padding-block:clamp(28px,4vw,56px);padding-inline:max(5vw,16px)}
+:focus-visible{outline:2px solid var(--blaa);outline-offset:2px;border-radius:4px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+.nav{position:sticky;top:0;z-index:20;background:var(--navy2);color:#fff;padding-inline:max(5vw,16px)}
+.nav .inner{display:flex;align-items:center;gap:8px 24px;flex-wrap:wrap;min-height:60px}
+.nav b{font-family:Archivo,sans-serif;font-weight:600;font-size:16px;margin-right:auto}
+.nav b span{font-weight:500;color:#B9C8E6}
+.nav a{text-decoration:none;font-size:15px;color:#DCE6F7;padding:10px 0}
+.nav a:hover{color:#fff;text-decoration:underline;text-underline-offset:4px}
+
+.hero{background:linear-gradient(180deg,var(--navy) 0%,var(--navy2) 100%);color:#fff}
+.hero h1{font-size:clamp(32px,4.4vw,50px);max-width:16em}
+.hero p.lead{font-size:17px;color:#DCE6F7;max-width:62ch;margin:14px 0 0}
+.rute{list-style:none;margin:clamp(28px,4vw,48px) 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));position:relative}
+.rute::before{content:"";position:absolute;left:12.5%;right:12.5%;top:86px;height:10px;border-radius:5px;background:linear-gradient(90deg,#7FA6E8,#5599EE 55%,#8FC4B2)}
+.st{display:flex;flex-direction:column;align-items:center;text-align:center;padding:0 8px}
+.st .tall{font-family:Archivo,sans-serif;font-size:clamp(34px,4vw,48px);font-weight:700;line-height:1;height:52px}
+.st .tall small{display:block;font-size:13px;font-weight:500;color:#B9C8E6;margin-top:4px;font-family:"IBM Plex Sans",sans-serif}
+.st .prikk{width:34px;height:34px;border-radius:50%;background:#fff;border:7px solid #5599EE;margin-top:22px;position:relative;z-index:1;box-shadow:0 0 0 6px rgba(255,255,255,.12)}
+.st.drift .prikk{border-color:#8FC4B2}
+.st h2{font-size:19px;margin-top:14px;color:#fff}
+.st p{margin:4px 0 10px;font-size:14px;color:#B9C8E6;max-width:22ch}
+.koder{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
+.koder a{font-size:13px;font-weight:600;text-decoration:none;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.22);padding:6px 10px;border-radius:999px;white-space:nowrap}
+.koder a:hover{background:#fff;color:#00338D}
+.koder em{font-style:normal;font-size:13px;color:#8FA3C8}
+@media (max-width:640px){
+ .rute{grid-template-columns:1fr;gap:6px}
+ .rute::before{left:16px;right:auto;top:20px;bottom:20px;width:8px;height:auto;background:linear-gradient(180deg,#7FA6E8,#5599EE 55%,#8FC4B2)}
+ .st{display:grid;grid-template-columns:40px 1fr auto;grid-template-areas:"p h t" "p d t" "p k k";text-align:left;align-items:start;column-gap:12px;padding:6px 0 14px}
+ .st .prikk{grid-area:p;margin-top:2px;width:30px;height:30px;border-width:6px;margin-left:5px}
+ .st .tall{grid-area:t;height:auto;font-size:32px;text-align:right}
+ .st .tall small{display:none}
+ .st h2{grid-area:h;margin:0}
+ .st p{grid-area:d;margin:2px 0 8px;max-width:none}
+ .koder{grid-area:k;justify-content:flex-start}
+}
+
+.hode{display:flex;align-items:end;justify-content:space-between;gap:12px 24px;flex-wrap:wrap;margin-bottom:20px}
+.hode h2{font-size:clamp(26px,3vw,34px)}
+.hode p{margin:6px 0 0;color:var(--ink2);max-width:60ch}
+.filter{display:flex;flex-wrap:wrap;gap:8px}
+.filter button{font:inherit;font-size:14px;border:1px solid var(--line);background:var(--flate);color:var(--ink);border-radius:999px;padding:0 14px;min-height:40px;cursor:pointer}
+.filter button[aria-pressed=true]{background:var(--navy);border-color:var(--navy);color:#fff;font-weight:600}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:16px}
+.kort{background:var(--flate);border:1px solid var(--line);border-radius:12px;display:flex;flex-direction:column;overflow:hidden;scroll-margin-top:80px}
+.kort[hidden]{display:none}
+.kort:target{outline:3px solid var(--blaa)}
+.ktopp{padding:18px 20px 0;display:flex;gap:10px;align-items:flex-start}
+.kode{font-size:12px;font-weight:700;letter-spacing:.04em;background:var(--navy);color:#fff;border-radius:5px;padding:3px 7px;flex:none;margin-top:3px}
+.kort h3{font-size:19px}
+.kort .tj{font-size:13px;color:var(--ink2);margin-top:4px}
+.kort p.kf{margin:12px 20px 0;font-size:15.5px}
+.spor{margin:16px 20px 0;display:grid;grid-template-columns:repeat(4,1fr);gap:4px}
+.spor i{height:6px;border-radius:3px;background:var(--line)}
+.spor i.pa{background:var(--navy)}
+.spor i.na{background:var(--blaa)}
+.spor i.drift.na{background:var(--sage)}
+.fase{margin:6px 20px 0;font-size:13.5px;color:var(--ink2)}
+.fase b{color:var(--ink);font-weight:600}
+.kfot{margin-top:auto;padding:14px 20px 18px;display:grid;gap:10px;border-top:1px solid var(--line);background:var(--bg)}
+.kf + .spor + .fase + .kfot{margin-top:16px}
+.rad{display:grid;grid-template-columns:92px 1fr;gap:10px;font-size:14.5px}
+.rad > span:first-child{color:var(--ink2);font-size:13px;padding-top:1px}
+.dato{white-space:nowrap;font-weight:600}
+.tom{color:var(--ink2);font-style:italic}
+
+.nyttband{background:var(--lys)}
+.nyttgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:24px 48px}
+.nyttgrid h2{font-size:clamp(26px,3vw,34px)}
+.nyttgrid > div > p{color:var(--ink2);margin:8px 0 0}
+.tl{list-style:none;margin:0;padding:0;border-left:3px solid var(--blaa)}
+.tl li{position:relative;padding:0 0 22px 24px;display:grid;grid-template-columns:112px 1fr;gap:4px 16px}
+.tl li::before{content:"";position:absolute;left:-9px;top:5px;width:15px;height:15px;border-radius:50%;background:var(--bg);border:3px solid var(--navy)}
+.tl .d{font-weight:600;white-space:nowrap;font-size:15px}
+.tl .t a{font-size:13px;font-weight:600;text-decoration:none;background:var(--navy);color:#fff;border-radius:4px;padding:1px 6px;margin-right:6px;white-space:nowrap}
+@media (max-width:720px){.nyttgrid{grid-template-columns:1fr}.tl li{grid-template-columns:1fr}}
+
+.to{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:16px}
+.boks{border:1px solid var(--line);border-radius:12px;padding:22px 24px;background:var(--flate)}
+.boks h2{font-size:24px}
+.boks p{margin:10px 0 0}
+.stort{font-family:Archivo,sans-serif;font-size:56px;font-weight:700;line-height:1;color:var(--navy);margin-top:14px}
+:root[data-theme=dark] .stort{color:var(--blaa)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .stort{color:var(--blaa)}}
+.avsl{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:10px}
+.avsl li{border-left:4px solid var(--sage);padding:4px 0 4px 12px}
+.avsl small{display:block;color:var(--ink2);font-size:13px}
+
+.fot{background:var(--navy2);color:#DCE6F7}
+.fot .inner{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:20px 40px}
+.fot h2{font-size:20px;color:#fff;margin-bottom:8px}
+.fot p{margin:0 0 6px;font-size:15px}
+.fot a{color:#fff}
+.fot small{color:#9FB1D3;font-size:13px}
+</style>
+</head>
+<body>
+<nav class="nav" aria-label="Hovedmeny"><div class="inner">
+  <b>Prehospital klinikk <span>· Innovasjon</span></b>
+  <a href="#prosjekter">Prosjekter</a><a href="#nytt">Siste nytt</a><a href="#ideer">Ideer</a><a href="#kontakt">Kontakt</a>
+</div></nav>
+
+<header class="hero band"><div class="inner">
+  <h1>Innovasjon i Prehospital klinikk</h1>
+  <p class="lead">Her ser du hva vi jobber med i ambulanse, AMK, pasientreiser, legebil og luftambulanse, hvor hvert prosjekt står på veien fra idé til drift, og hva som skjer videre.</p>
+  <ol class="rute" aria-label="Fra idé til drift">{{RUTE}}</ol>
+</div></header>
+
+<section class="band" id="prosjekter"><div class="inner">
+  <div class="hode">
+    <div><h2>Prosjekter og innovasjoner</h2><p>Saker som er besluttet og jobbes med nå. Velg en tjeneste for å se bare det som gjelder den.</p></div>
+    <div class="filter" id="filter" role="group" aria-label="Filtrer på tjeneste">{{FILTER}}</div>
+  </div>
+  <div class="grid">{{KORT}}</div>
+</div></section>
+
+<section class="nyttband band" id="nytt"><div class="inner nyttgrid">
+  <div><h2>Siste nytt</h2><p>Det som har skjedd i prosjektene, nyeste først.</p></div>
+  <ol class="tl">{{NYTT}}</ol>
+</div></section>
+
+<section class="band" id="ideer"><div class="inner to">
+  <div class="boks">
+    <h2>Ideer til vurdering</h2>
+    <div class="stort">{{ANTIDE}}</div>
+    <p>ideer ligger i idémottaket og vurderes nå. Hver idé får en første vurdering før det besluttes om den skal videre til Step Up, som er klinikkens metode for å utrede en idé før den blir prosjekt.</p>
+    <p><b>Har du en idé eller et forslag?</b> Ta kontakt med fagsjef innovasjon. Alle forslag blir lest og besvart.</p>
+  </div>
+  <div class="boks">
+    <h2>Avsluttet</h2>
+    <ul class="avsl">{{AVSLUTTET}}</ul>
+  </div>
+</div></section>
+
+<footer class="fot band" id="kontakt"><div class="inner">
+  <div><h2>Kontakt</h2><p>{{KONTAKT}}</p><p>E-post: <a href="mailto:{{EPOST}}">{{EPOST}}</a>, eller send en melding i Teams.</p></div>
+  <div><h2>Om siden</h2><p>Siden drives av fagsjef innovasjon i Prehospital klinikk og er ikke Vestre Vikens offisielle nettside. Innholdet hentes fra klinikkens innovasjonsportefølje.</p><small>Sist oppdatert {{OPPDATERT}}</small></div>
+</div></footer>
+
+<script>
+{
+const knapper=document.querySelectorAll('#filter button');
+const kort=document.querySelectorAll('.kort');
+document.getElementById('filter').addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;
+  const t=b.dataset.t;
+  knapper.forEach(k=>k.setAttribute('aria-pressed',String(k===b)));
+  kort.forEach(k=>{k.hidden=!(t==='Alle'||k.dataset.tj.split('|').includes(t))});
+});
+}
+</script>
+</body>
+</html>

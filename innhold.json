@@ -1,0 +1,195 @@
+{
+  "oppdatert": "2026-12-10",
+  "kontakt": "Jon Richard, fagsjef innovasjon i Prehospital klinikk, Vestre Viken HF",
+  "tjenester": [
+    "Ambulanse",
+    "AMK",
+    "Pasientreiser",
+    "Legebil",
+    "Luftambulanse",
+    "Stab og administrasjon"
+  ],
+  "steg": [
+    {
+      "navn": "Idé",
+      "tekst": "Forslag som vurderes"
+    },
+    {
+      "navn": "Step Up",
+      "tekst": "Utredes før beslutning"
+    },
+    {
+      "navn": "Gjennomføring",
+      "tekst": "Prosjekt eller test pågår"
+    },
+    {
+      "navn": "Drift",
+      "tekst": "Tatt i bruk i tjenesten"
+    }
+  ],
+  "prosjekter": [
+    {
+      "kode": "TRP",
+      "navn": "Troponin i ambulansen",
+      "kort": "Pasientnær måling av troponin, en blodprøve som brukes når man mistenker hjerteinfarkt, gjort i ambulansen. Starter i Kongsberg og Numedal.",
+      "tjenester": [
+        "Ambulanse"
+      ],
+      "steg": 2,
+      "fase": "Fase 1: forberede prosedyre, opplæring og teknisk oppsett",
+      "neste": {
+        "hva": "Mandat godkjent",
+        "dato": ""
+      },
+      "nytt": {
+        "dato": "2026-10-08",
+        "tekst": "Klinikkledermøtet vedtok at troponinmåling skal innføres som prosjekt."
+      },
+      "kontakt": "Fagsjef innovasjon",
+      "synlighet": "åpen"
+    },
+    {
+      "kode": "TTT",
+      "navn": "Tale til tekst i ambulansejournalen",
+      "kort": "Forprosjekt finansiert av Norges forskningsråd om hvordan ambulansepersonell kan dokumentere med tale i stedet for å skrive.",
+      "tjenester": [
+        "Ambulanse"
+      ],
+      "steg": 2,
+      "fase": "Avslutning av forprosjektet",
+      "neste": {
+        "hva": "Forprosjektet avsluttes",
+        "dato": "2026-12-31"
+      },
+      "nytt": {
+        "dato": "2026-11-16",
+        "tekst": "Søknad om midler til hovedprosjektet er sendt Forskningsrådet."
+      },
+      "kontakt": "Fagsjef innovasjon",
+      "synlighet": "åpen"
+    },
+    {
+      "kode": "SIMAMB",
+      "navn": "Kjøresimulator for utrykningskjøring",
+      "kort": "Vedlikeholdstrening i utrykningskjøring med kjøresimulator. Pilotene er gjennomført, og nå planlegges det hvordan treningen kan fortsette som fast tilbud fra 2027.",
+      "tjenester": [
+        "Ambulanse"
+      ],
+      "steg": 2,
+      "fase": "Business case for videreføring til drift",
+      "neste": {
+        "hva": "Saken legges fram for klinikkledermøtet",
+        "dato": ""
+      },
+      "nytt": null,
+      "kontakt": "Fagsjef innovasjon",
+      "synlighet": "åpen"
+    },
+    {
+      "kode": "VID",
+      "navn": "Video i ambulanse, AMK og mot lege",
+      "kort": "Relansering av video, slik at ambulansepersonell, AMK og lege kan se pasienten sammen når det trengs.",
+      "tjenester": [
+        "Ambulanse",
+        "AMK"
+      ],
+      "steg": 2,
+      "fase": "Fase 0: avklare",
+      "neste": {
+        "hva": "Avklaringsfasen ferdig",
+        "dato": "2026-12-18"
+      },
+      "nytt": {
+        "dato": "2026-11-30",
+        "tekst": "Søknad om forprosjekt i innovative anskaffelser er sendt Forskningsrådet."
+      },
+      "kontakt": "Fagsjef innovasjon",
+      "synlighet": "åpen"
+    },
+    {
+      "kode": "KIAMB",
+      "navn": "KI ressursstyring og simulering",
+      "kort": "Simulering og prediksjon basert på historiske data, for å planlegge og styre ambulanseressursene bedre.",
+      "tjenester": [
+        "Ambulanse",
+        "AMK"
+      ],
+      "steg": 2,
+      "fase": "Fase 0: oppstart",
+      "neste": {
+        "hva": "Mandat godkjent",
+        "dato": ""
+      },
+      "nytt": {
+        "dato": "2026-11-12",
+        "tekst": "Step Up er avsluttet, og arbeidet fortsetter som prosjekt."
+      },
+      "kontakt": "Fagsjef innovasjon",
+      "synlighet": "åpen"
+    },
+    {
+      "kode": "PREM",
+      "navn": "Pasient- og brukerundersøkelse",
+      "kort": "Undersøkelse der pasienter og brukere forteller hvordan de opplevde ambulansen, AMK og Pasientreiser.",
+      "tjenester": [
+        "Ambulanse",
+        "AMK",
+        "Pasientreiser"
+      ],
+      "steg": 2,
+      "fase": "Forberedelse starter januar 2027",
+      "neste": {
+        "hva": "Pilot starter",
+        "dato": "2027-04-02"
+      },
+      "nytt": null,
+      "kontakt": "Fagsjef innovasjon",
+      "synlighet": "åpen"
+    },
+    {
+      "kode": "CTAL",
+      "navn": "CT på Ål ved hodeskader",
+      "kort": "Klinikken deltar i en studie om CT-undersøkelse av hodeskader på Ål, sammen med Stiftelsen Norsk Luftambulanse, Klinikk for medisinsk diagnostikk og en forskergruppe.",
+      "tjenester": [
+        "Ambulanse"
+      ],
+      "steg": 2,
+      "fase": "Klinikkens rolle avklares",
+      "neste": {
+        "hva": "Step Up del 1 i klinikkledermøtet",
+        "dato": ""
+      },
+      "nytt": null,
+      "kontakt": "Fagsjef innovasjon",
+      "synlighet": "åpen"
+    },
+    {
+      "kode": "RAR",
+      "navn": "Riktig ambulanseressurs",
+      "kort": "Hvilke ressurser passer best til behovet i hvert oppdrag, og hvor mange oppdrag kan løses uten en akuttambulanse med to personer?",
+      "tjenester": [
+        "Ambulanse",
+        "AMK"
+      ],
+      "steg": 1,
+      "fase": "Step Up fase 1: kunnskap",
+      "neste": {
+        "hva": "Step Up del 1 i klinikkledermøtet",
+        "dato": ""
+      },
+      "nytt": null,
+      "kontakt": "Fagsjef innovasjon",
+      "synlighet": "åpen"
+    }
+  ],
+  "ideer": 5,
+  "avsluttet": [
+    {
+      "kode": "DRON",
+      "navn": "FIRSTVIEW: droner i beredskap",
+      "tekst": "Vestre Viken var medsøker i en søknad til Horizon Europe. Søknaden ble sendt 5. november 2026.",
+      "dato": "2026-11-05"
+    }
+  ],
+  "epost": "sbfigj@vestreviken.no"
+}

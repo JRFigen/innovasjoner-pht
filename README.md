@@ -1,0 +1,46 @@
+# Innovasjon i Prehospital klinikk
+
+Nettside med oversikt over innovasjoner og prosjekter. Siden bygges med Python fra én innholdsfil.
+
+## Filene
+
+- `innhold.json`: alt innholdet på siden. Det er bare denne filen som endres ved vanlige oppdateringer.
+- `mal.html`: utseendet. Endres bare når designet skal endres.
+- `bygg.py`: sjekker innholdet og lager den ferdige siden i mappen `public/`.
+- `.github/workflows/publiser.yml`: bygger og publiserer siden automatisk på GitHub Pages ved hver endring.
+
+## Bygge siden på egen maskin
+
+```
+python bygg.py
+```
+
+Åpne deretter `public/index.html` i nettleseren. Med `python bygg.py --sjekk` sjekkes innholdet uten at siden bygges.
+
+## Felt i innhold.json
+
+Hvert prosjekt har:
+
+| Felt | Innhold |
+|---|---|
+| kode | Prosjektkoden, for eksempel TRP |
+| navn | Prosjektets navn |
+| kort | 1–2 setninger: hva og hvorfor, i vanlig språk |
+| tjenester | En eller flere av tjenestene i listen øverst i filen |
+| steg | 0 = Idé, 1 = Step Up, 2 = Gjennomføring, 3 = Drift |
+| fase | Hvor i steget prosjektet er |
+| neste | `hva` som er neste steg, og `dato` (ÅÅÅÅ-MM-DD, eller tom) |
+| nytt | Siste nytt med `dato` og `tekst`, eller `null` |
+| kontakt | Hvem man kontakter |
+| synlighet | `åpen` vises, `skjult` vises ikke |
+
+`bygg.py` stopper og sier fra hvis et felt mangler eller en dato er skrevet feil, slik at en feil aldri blir publisert.
+
+## Publisere på GitHub Pages første gang
+
+1. Lag en gratis konto på github.com og et nytt, offentlig repository, for eksempel `innovasjon-pht`.
+2. Last opp alle filene i denne mappen, med mappen `.github`.
+3. Gå til Settings → Pages og velg «GitHub Actions» under Source.
+4. Siden publiseres etter et par minutter på `https://<brukernavn>.github.io/innovasjon-pht/`.
+
+Etter dette publiseres siden på nytt hver gang `innhold.json` endres.
