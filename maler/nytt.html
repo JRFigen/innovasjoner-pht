@@ -1,4 +1,5 @@
 <style>
+.nytthode{--h1:#C7D8F4;--h2:#A6C1EC;--h3:#86A9E2}
 .nytthode{background:var(--lys)}
 .tidslinje{list-style:none;margin:0;padding:0;display:grid;gap:18px;position:relative}
 .tidslinje::before{content:"";position:absolute;left:43px;top:12px;bottom:12px;width:4px;border-radius:2px;background:var(--line)}
@@ -26,6 +27,7 @@
   <div><h1>Siste nytt</h1><p>Det som har skjedd i prosjektene, nyeste først. Klikk på en sak for å se hele prosjektkortet.</p></div>
   <div class="bilde" aria-hidden="true"><svg viewBox="0 0 96 96"><use href="#i-avis"/></svg></div>
 </div></header>
+{{LANDSTRIPE}}
 <section class="band"><div class="inner">
   <ol class="tidslinje">{{HENDELSER}}</ol>
 </div></section>

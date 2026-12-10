@@ -210,6 +210,24 @@ def nyttside(data, synlige):
     return {"{{HENDELSER}}": liste, "{{AVSLUTTET_SEKSJON}}": avsl_html}
 
 
+# Hvor ambulansen står i landskapsstripen på hver underside, så den «kjører» gjennom nettstedet
+STRIPE = {"nytt.html": ("nytthode", 18), "ideer.html": ("idehode", 40),
+          "stepup.html": ("stephode", 62), "kontakt.html": ("konthode", 82)}
+
+
+def landstripe(fil):
+    if fil not in STRIPE:
+        return ""
+    klasse, pos = STRIPE[fil]
+    return (f'<div class="stripe {klasse}" aria-hidden="true">'
+            '<svg class="land" viewBox="0 0 1200 100" preserveAspectRatio="none">'
+            '<path d="M0 60 L140 25 L260 55 L400 15 L520 50 L660 22 L800 52 L940 18 L1060 48 L1200 30 V100 H0Z" fill="var(--h1)"/>'
+            '<path d="M0 78 C160 55 300 62 460 72 C620 82 760 58 920 66 C1040 72 1120 64 1200 68 V100 H0Z" fill="var(--h2)"/>'
+            '<path d="M0 92 C200 84 400 88 600 92 C800 96 1000 86 1200 90 V100 H0Z" fill="var(--h3)"/></svg>'
+            f'<svg class="bil" style="left:calc({pos}% - 52px)" viewBox="0 0 140 72"><use href="#i-bil"/></svg>'
+            '<div class="vei"></div></div>')
+
+
 def bygg_side(data, fil, mal, tittel, beskrivelse, bytt):
     aktiv = ' aria-current="page"'
     meny = "".join(
@@ -219,6 +237,7 @@ def bygg_side(data, fil, mal, tittel, beskrivelse, bytt):
     felles = {
         "{{TITTEL}}": e(tittel), "{{BESKRIVELSE}}": e(beskrivelse), "{{MENY}}": meny,
         "{{SKRIPT}}": FILTER_SKRIPT if fil == "index.html" else "",
+        "{{LANDSTRIPE}}": landstripe(fil),
         "{{ANTIDE}}": e(data.get("ideer", 0)), "{{KONTAKT}}": e(data["kontakt"]),
         "{{KONTAKT_KORT}}": e(f'{data["rolle"].split(",")[0].lower()} {data["navn"]}'),
         "{{NAVN}}": e(data["navn"]), "{{ROLLE}}": e(data["rolle"]), "{{EPOST}}": e(data["epost"]),
