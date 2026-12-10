@@ -46,7 +46,8 @@
         "tekst": "Klinikkledermøtet vedtok at troponinmåling skal innføres som prosjekt."
       },
       "kontakt": "Fagsjef innovasjon",
-      "synlighet": "åpen"
+      "synlighet": "åpen",
+      "ikon": "hjerte"
     },
     {
       "kode": "TTT",
@@ -66,7 +67,8 @@
         "tekst": "Søknad om midler til hovedprosjektet er sendt Forskningsrådet."
       },
       "kontakt": "Fagsjef innovasjon",
-      "synlighet": "åpen"
+      "synlighet": "åpen",
+      "ikon": "mikrofon"
     },
     {
       "kode": "SIMAMB",
@@ -83,7 +85,8 @@
       },
       "nytt": null,
       "kontakt": "Fagsjef innovasjon",
-      "synlighet": "åpen"
+      "synlighet": "åpen",
+      "ikon": "ratt"
     },
     {
       "kode": "VID",
@@ -104,7 +107,8 @@
         "tekst": "Søknad om forprosjekt i innovative anskaffelser er sendt Forskningsrådet."
       },
       "kontakt": "Fagsjef innovasjon",
-      "synlighet": "åpen"
+      "synlighet": "åpen",
+      "ikon": "video"
     },
     {
       "kode": "KIAMB",
@@ -125,7 +129,8 @@
         "tekst": "Step Up er avsluttet, og arbeidet fortsetter som prosjekt."
       },
       "kontakt": "Fagsjef innovasjon",
-      "synlighet": "åpen"
+      "synlighet": "åpen",
+      "ikon": "kart"
     },
     {
       "kode": "PREM",
@@ -144,7 +149,8 @@
       },
       "nytt": null,
       "kontakt": "Fagsjef innovasjon",
-      "synlighet": "åpen"
+      "synlighet": "åpen",
+      "ikon": "skjema"
     },
     {
       "kode": "CTAL",
@@ -161,7 +167,8 @@
       },
       "nytt": null,
       "kontakt": "Fagsjef innovasjon",
-      "synlighet": "åpen"
+      "synlighet": "åpen",
+      "ikon": "ct"
     },
     {
       "kode": "RAR",
@@ -179,7 +186,8 @@
       },
       "nytt": null,
       "kontakt": "Fagsjef innovasjon",
-      "synlighet": "åpen"
+      "synlighet": "åpen",
+      "ikon": "ambulanse"
     }
   ],
   "ideer": 5,

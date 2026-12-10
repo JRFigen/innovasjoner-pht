@@ -10,10 +10,12 @@ Bruk:
 import datetime
 import html
 import json
+import shutil
 import sys
 from pathlib import Path
 
 ROT = Path(__file__).parent
+IKONER = {"hjerte", "mikrofon", "ratt", "video", "kart", "skjema", "ct", "ambulanse", "drone"}
 MND = ["januar", "februar", "mars", "april", "mai", "juni", "juli",
        "august", "september", "oktober", "november", "desember"]
 
@@ -48,6 +50,12 @@ def sjekk(data):
             feil.append(f"{k}: «steg» må være et tall fra 0 til {antall_steg - 1}")
         if p.get("synlighet") not in ("åpen", "skjult"):
             feil.append(f"{k}: «synlighet» må være «åpen» eller «skjult»")
+        if p.get("ikon") and p["ikon"] not in IKONER:
+            feil.append(f"{k}: ukjent ikon «{p['ikon']}». Bruk et av: {', '.join(sorted(IKONER))}")
+        if p.get("bilde") and not (ROT / p["bilde"]).is_file():
+            feil.append(f"{k}: finner ikke bildet «{p['bilde']}»")
+        if p.get("bilde") and not p.get("bildetekst"):
+            feil.append(f"{k}: bildet trenger en kort beskrivelse i «bildetekst»")
         for t in p.get("tjenester", []):
             if t not in data.get("tjenester", []):
                 feil.append(f"{k}: ukjent tjeneste «{t}»")
@@ -82,9 +90,8 @@ def bygg(data):
         else:
             koder = "<em>Ingen ennå</em>"
         rute.append(
-            f'<li class="st{" drift" if i == len(steg) - 1 else ""}">'
-            f'<div class="tall">{antall}<small>{"sak" if antall == 1 else "saker"}</small></div>'
-            f'<div class="prikk"></div><h2>{e(s["navn"])}</h2><p>{e(s["tekst"])}</p>'
+            f'<li class="st{" drift" if i == len(steg) - 1 else ""}"><div class="prikk"></div>'
+            f'<div class="sth"><b>{antall}</b><h2>{e(s["navn"])}</h2></div><p>{e(s["tekst"])}</p>'
             f'<div class="koder">{koder}</div></li>')
 
     # Filterknapper: bare tjenester som faktisk har prosjekter
@@ -104,10 +111,16 @@ def bygg(data):
                                else ' · <span class="tom">dato ikke satt</span>')
         nytt = (f'<span class="dato">{e(dato(p["nytt"]["dato"]))}</span>: {e(p["nytt"]["tekst"])}' if p.get("nytt")
                 else '<span class="tom">Ingenting nytt ennå</span>')
+        if p.get("bilde"):
+            topp = (f'<div class="kbilde foto"><img src="{e(p["bilde"])}" alt="{e(p["bildetekst"])}" loading="lazy">'
+                    f'<span class="kode" style="position:absolute;right:16px;top:16px">{e(p["kode"])}</span></div>')
+        else:
+            ikon = f'<svg aria-hidden="true"><use href="#i-{e(p["ikon"])}"/></svg>' if p.get("ikon") else ""
+            topp = f'<div class="kbilde">{ikon}<span class="kode">{e(p["kode"])}</span></div>'
         kort.append(
-            f'<article class="kort" id="p-{e(p["kode"])}" data-tj="{e("|".join(p["tjenester"]))}">'
-            f'<div class="ktopp"><span class="kode">{e(p["kode"])}</span><div><h3>{e(p["navn"])}</h3>'
-            f'<div class="tj">{e(" · ".join(p["tjenester"]))}</div></div></div>'
+            f'<article class="kort" id="p-{e(p["kode"])}" data-tj="{e("|".join(p["tjenester"]))}">{topp}'
+            f'<div class="ktopp"><h3>{e(p["navn"])}</h3>'
+            f'<div class="tj">{e(" · ".join(p["tjenester"]))}</div></div>'
             f'<p class="kf">{e(p["kort"])}</p><div class="spor" aria-hidden="true">{spor}</div>'
             f'<p class="fase"><b>{e(steg[p["steg"]]["navn"])}</b> · {e(p["fase"])}</p>'
             f'<div class="kfot"><div class="rad"><span>Neste steg</span><span>{neste}</span></div>'
@@ -157,6 +170,8 @@ def main():
     ut = ROT / "public"
     ut.mkdir(exist_ok=True)
     (ut / "index.html").write_text(bygg(data), encoding="utf-8")
+    if (ROT / "bilder").is_dir():
+        shutil.copytree(ROT / "bilder", ut / "bilder", dirs_exist_ok=True)
     print(f"Bygget {ut / 'index.html'}")
 
 
