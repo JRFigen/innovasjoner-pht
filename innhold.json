@@ -1,5 +1,5 @@
 {
-  "oppdatert": "2026-12-10",
+  "oppdatert": "2026-12-14",
   "kontakt": "Jon Richard, fagsjef innovasjon i Prehospital klinikk, Vestre Viken HF",
   "tjenester": [
     "Ambulanse",
@@ -38,7 +38,7 @@
       "steg": 2,
       "fase": "Fase 1: forberede prosedyre, opplæring og teknisk oppsett",
       "neste": {
-        "hva": "Mandat godkjent",
+        "hva": "Klart til innføring",
         "dato": ""
       },
       "nytt": {
@@ -123,7 +123,7 @@
       "steg": 2,
       "fase": "Fase 0: oppstart",
       "neste": {
-        "hva": "Mandat godkjent",
+        "hva": "Regelverk avklart",
         "dato": ""
       },
       "nytt": {
