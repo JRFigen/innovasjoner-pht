@@ -1,5 +1,5 @@
 {
-  "oppdatert": "2026-12-21",
+  "oppdatert": "2026-12-28",
   "kontakt": "Jon Richard, fagsjef innovasjon i Prehospital klinikk, Vestre Viken HF",
   "tjenester": [
     "Ambulanse",
@@ -38,8 +38,8 @@
       "steg": 2,
       "fase": "Fase 1: forberede prosedyre, opplæring og teknisk oppsett",
       "neste": {
-        "hva": "Klart til innføring",
-        "dato": ""
+        "hva": "Algoritme og prosedyre klare",
+        "dato": "2027-01-18"
       },
       "nytt": {
         "dato": "2026-10-08",
@@ -81,7 +81,7 @@
       "fase": "Business case for videreføring til drift",
       "neste": {
         "hva": "Saken legges fram for klinikkledermøtet",
-        "dato": ""
+        "dato": "2027-01-14"
       },
       "nytt": null,
       "kontakt": "Fagsjef innovasjon",
