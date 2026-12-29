@@ -54,19 +54,19 @@
       "kode": "Tale til tekst",
       "portefolje": "TTT",
       "navn": "Tale til tekst i ambulansejournalen",
-      "kort": "Forprosjekt finansiert av Norges forskningsråd om hvordan ambulansepersonell kan dokumentere med tale i stedet for å skrive.",
+      "kort": "Hovedprosjekt om hvordan ambulansepersonell kan dokumentere med tale i stedet for å skrive. Bygger på et forprosjekt finansiert av Norges forskningsråd.",
       "tjenester": [
         "Ambulanse"
       ],
       "steg": 2,
-      "fase": "Avslutning av forprosjektet",
+      "fase": "Hovedprosjektet REALTIME starter i januar 2027",
       "neste": {
-        "hva": "Forprosjektet avsluttes",
-        "dato": "2026-12-31"
+        "hva": "Hovedprosjektet starter",
+        "dato": "2027-01-01"
       },
       "nytt": {
-        "dato": "2026-11-16",
-        "tekst": "Søknad om midler til hovedprosjektet er sendt Forskningsrådet."
+        "dato": "2026-12-26",
+        "tekst": "Forprosjektet er avsluttet, og Forskningsrådet har gitt tilsagn til hovedprosjektet REALTIME."
       },
       "kontakt": "Fagsjef innovasjon",
       "synlighet": "åpen",
@@ -140,6 +140,25 @@
       "ikon": "kart"
     },
     {
+      "kode": "KI-sandkasse",
+      "portefolje": "SAND",
+      "navn": "KI-sandkasse: mer tid til pasienten",
+      "kort": "Ansatte prøver ut kunstig intelligens (KI) til dokumentasjon og administrative oppgaver, for å frigjøre tid til pasientene. Gjøres sammen med Klinikk for medisinsk diagnostikk.",
+      "tjenester": [
+        "Stab og administrasjon"
+      ],
+      "steg": 2,
+      "fase": "Avklaring og oppstart",
+      "neste": {
+        "hva": "Klar til oppstart",
+        "dato": "2027-01-12"
+      },
+      "nytt": null,
+      "kontakt": "Fagsjef innovasjon",
+      "synlighet": "åpen",
+      "ikon": "skjema"
+    },
+    {
       "kode": "Brukerundersøkelse",
       "portefolje": "PREM",
       "navn": "Pasient- og brukerundersøkelse",
@@ -168,8 +187,8 @@
       "tjenester": [
         "Ambulanse"
       ],
-      "steg": 2,
-      "fase": "Klinikkens rolle avklares",
+      "steg": 1,
+      "fase": "Step Up fase 1: klinikkens rolle avklares",
       "neste": {
         "hva": "Step Up del 1 i klinikkledermøtet",
         "dato": ""
@@ -201,7 +220,14 @@
     }
   ],
   "ideer": 6,
-  "avsluttet": [],
+  "avsluttet": [
+    {
+      "kode": "Tale til tekst",
+      "navn": "Forprosjekt: tale til tekst i ambulansejournalen",
+      "dato": "2026-12-26",
+      "tekst": "Forprosjektet er gjennomført. Arbeidet fortsetter i hovedprosjektet REALTIME."
+    }
+  ],
   "epost": "sbfigj@vestreviken.no",
   "utelatt": [
     "DRON"
