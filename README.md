@@ -25,7 +25,8 @@ Hvert prosjekt har:
 
 | Felt | Innhold |
 |---|---|
-| kode | Prosjektkoden, for eksempel TRP |
+| kode | Kort navn som vises på kortet. Ingen forkortelser: helst ett ord som alle forstår, for eksempel Troponin |
+| portefolje | Koden saken har i porteføljen, for eksempel TRP. Vises ikke på siden, men brukes til å koble kortet mot porteføljen |
 | navn | Prosjektets navn |
 | kort | 1–2 setninger: hva og hvorfor, i vanlig språk |
 | tjenester | En eller flere av tjenestene i listen øverst i filen |
@@ -47,7 +48,7 @@ Hvert prosjekt har:
 
 Etter dette publiseres siden på nytt hver gang `innhold.json` endres.
 
-`utelatt` er en liste med koder fagsjef har bestemt at ikke skal vises på siden. De skal heller ikke foreslås på nytt.
+`utelatt` er en liste med porteføljekoder fagsjef har bestemt at ikke skal vises på siden. De skal heller ikke foreslås på nytt.
 
 ## Bilder
 

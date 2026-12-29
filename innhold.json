@@ -1,5 +1,5 @@
 {
-  "oppdatert": "2026-12-28",
+  "oppdatert": "2026-12-29",
   "kontakt": "Jon Richard, fagsjef innovasjon i Prehospital klinikk, Vestre Viken HF",
   "tjenester": [
     "Ambulanse",
@@ -29,7 +29,8 @@
   ],
   "prosjekter": [
     {
-      "kode": "TRP",
+      "kode": "Troponin",
+      "portefolje": "TRP",
       "navn": "Troponin i ambulansen",
       "kort": "Pasientnær måling av troponin, en blodprøve som brukes når man mistenker hjerteinfarkt, gjort i ambulansen. Starter i Kongsberg og Numedal.",
       "tjenester": [
@@ -50,7 +51,8 @@
       "ikon": "hjerte"
     },
     {
-      "kode": "TTT",
+      "kode": "Tale til tekst",
+      "portefolje": "TTT",
       "navn": "Tale til tekst i ambulansejournalen",
       "kort": "Forprosjekt finansiert av Norges forskningsråd om hvordan ambulansepersonell kan dokumentere med tale i stedet for å skrive.",
       "tjenester": [
@@ -71,7 +73,8 @@
       "ikon": "mikrofon"
     },
     {
-      "kode": "SIMAMB",
+      "kode": "Kjøresimulator",
+      "portefolje": "SIMAMB",
       "navn": "Kjøresimulator for utrykningskjøring",
       "kort": "Vedlikeholdstrening i utrykningskjøring med kjøresimulator. Pilotene er gjennomført, og nå planlegges det hvordan treningen kan fortsette som fast tilbud fra 2027.",
       "tjenester": [
@@ -91,7 +94,8 @@
       "bildetekst": "Ambulanse med blålys på vei"
     },
     {
-      "kode": "VID",
+      "kode": "Video",
+      "portefolje": "VID",
       "navn": "Video i ambulanse, AMK og mot lege",
       "kort": "Relansering av video, slik at ambulansepersonell, AMK og lege kan se pasienten sammen når det trengs.",
       "tjenester": [
@@ -113,7 +117,8 @@
       "ikon": "video"
     },
     {
-      "kode": "KIAMB",
+      "kode": "Ressursstyring",
+      "portefolje": "KIAMB",
       "navn": "KI ressursstyring og simulering",
       "kort": "Simulering og prediksjon basert på historiske data, for å planlegge og styre ambulanseressursene bedre.",
       "tjenester": [
@@ -135,7 +140,8 @@
       "ikon": "kart"
     },
     {
-      "kode": "PREM",
+      "kode": "Brukerundersøkelse",
+      "portefolje": "PREM",
       "navn": "Pasient- og brukerundersøkelse",
       "kort": "Undersøkelse der pasienter og brukere forteller hvordan de opplevde ambulansen, AMK og Pasientreiser.",
       "tjenester": [
@@ -155,7 +161,8 @@
       "ikon": "skjema"
     },
     {
-      "kode": "CTAL",
+      "kode": "CT Ål",
+      "portefolje": "CTAL",
       "navn": "CT på Ål ved hodeskader",
       "kort": "Klinikken deltar i en studie om CT-undersøkelse av hodeskader på Ål, sammen med Stiftelsen Norsk Luftambulanse, Klinikk for medisinsk diagnostikk og en forskergruppe.",
       "tjenester": [
@@ -173,7 +180,8 @@
       "ikon": "ct"
     },
     {
-      "kode": "RAR",
+      "kode": "Riktig ressurs",
+      "portefolje": "RAR",
       "navn": "Riktig ambulanseressurs",
       "kort": "Hvilke ressurser passer best til behovet i hvert oppdrag, og hvor mange oppdrag kan løses uten en akuttambulanse med to personer?",
       "tjenester": [
