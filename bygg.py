@@ -85,7 +85,7 @@ def sjekk(data):
         if k in koder:
             feil.append(f"{k}: koden er brukt to ganger")
         koder.add(k)
-        if k in data.get("utelatt", []):
+        if {k, p.get("portefolje")} & set(data.get("utelatt", [])):
             feil.append(f"{k}: står i «utelatt», men har likevel et prosjektkort")
         if not isinstance(p.get("steg"), int) or not 0 <= p.get("steg", -1) < antall_steg:
             feil.append(f"{k}: «steg» må være et tall fra 0 til {antall_steg - 1}")
